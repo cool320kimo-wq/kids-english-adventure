@@ -1,4 +1,4 @@
-// 單字探險島 — 雙速離線音檔播放、Web Speech 備援、Web Audio 音效與 100% 本機跟讀錄音
+// 單字探險島 — 三段速度離線音檔播放（1.0x / 0.75x / 0.5x）、Web Speech 備援、Web Audio 音效與 100% 本機跟讀錄音
 
 let muted = false;
 let audioCtx = null;
@@ -103,7 +103,7 @@ export function speakFallback(text, speed = 'normal') {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = 'en-US';
-      utter.rate = speed === 'slow' ? 0.72 : 0.95;
+      utter.rate = speed === 'half' ? 0.5 : speed === 'slow' ? 0.72 : 0.95;
       utter.pitch = 1.02;
 
       const voices = window.speechSynthesis.getVoices?.() || [];
@@ -163,7 +163,12 @@ export function playAudio({ url, speed = 'normal', fallbackText = '' } = {}) {
 
     try {
       player.src = resolvedUrl;
-      player.playbackRate = 1.0;
+      player.preservesPitch = true;
+      if ('webkitPreservesPitch' in player) {
+        player.webkitPreservesPitch = true;
+      }
+      // 0.5x 音檔由 macOS say 最慢自然語速（55 wpm，約 1.80x 時長）生成，搭配微幅 0.90x 達精準 0.5x 且維持自然清晰音質
+      player.playbackRate = speed === 'half' ? 0.9 : 1.0;
       const playPromise = player.play();
       if (playPromise && typeof playPromise.then === 'function') {
         playPromise.catch((err) => {

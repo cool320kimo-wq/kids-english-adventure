@@ -491,20 +491,27 @@ input:focus-visible {
   box-shadow: 0 4px 0 #FDA4AF;
 }
 
-/* 雙速發音按鈕群組 */
+/* 三段速度發音按鈕群組（1.0x / 0.75x / 0.5x） */
 .audio-btn-group {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-audio {
-  min-height: 58px;
-  padding: 10px 22px;
+  min-height: 54px;
+  padding: 10px 18px;
   border-radius: 18px;
-  font-size: 18px;
+  font-size: 17px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+}
+
+.btn-audio.is-active {
+  outline: 3px solid var(--blue-500, #3B82F6);
+  outline-offset: 2px;
+  font-weight: 800;
 }
 
 .btn-audio--normal {
@@ -527,6 +534,69 @@ input:focus-visible {
 
 .btn-audio--slow:hover:not(:disabled) {
   background: var(--green-100);
+}
+
+.btn-audio--half {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
+  box-shadow: 0 4px 0 #F59E0B;
+}
+
+.btn-audio--half:hover:not(:disabled) {
+  background: #FDE68A;
+}
+
+.btn-audio--half.is-active {
+  outline-color: #D97706;
+}
+
+.btn-audio--slow.is-active {
+  outline-color: #059669;
+}
+
+/* 翻牌配對與家長錯題本精簡三段速切換 */
+.speed-pill-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btn-speed-pill {
+  min-height: 36px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  border: 2px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  cursor: pointer;
+}
+
+.btn-speed-pill.is-active {
+  background: #EFF6FF;
+  border-color: #3B82F6;
+  color: #1D4ED8;
+}
+
+.wrong-row__audio-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-mini-audio--slow {
+  background: #ECFDF5;
+  color: #065F46;
+  border-color: #6EE7B7;
+}
+
+.btn-mini-audio--half {
+  background: #FEF3C7;
+  color: #92400E;
+  border-color: #FCD34D;
 }
 
 /* ==========================================================================

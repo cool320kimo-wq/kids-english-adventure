@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "grade": 4,
   "curriculumAlignment": "台灣國小四年級康軒版生活主題對齊（全原創單字選編與例句）",
   "audioFormat": "m4a",
@@ -66,8 +66,17 @@
       "order": 1,
       "title": "奇妙學科教室",
       "emoji": "🎨",
-      "wordIds": ["w_school_01", "w_school_02", "w_school_03", "w_school_04", "w_school_05"],
-      "sentenceIds": ["s_school_01", "s_school_02"]
+      "wordIds": [
+        "w_school_01",
+        "w_school_02",
+        "w_school_03",
+        "w_school_04",
+        "w_school_05"
+      ],
+      "sentenceIds": [
+        "s_school_01",
+        "s_school_02"
+      ]
     },
     {
       "id": "level-school-2",
@@ -75,8 +84,17 @@
       "order": 2,
       "title": "魔法滴答時鐘",
       "emoji": "⏰",
-      "wordIds": ["w_school_06", "w_school_07", "w_school_08", "w_school_09", "w_school_10"],
-      "sentenceIds": ["s_school_03", "s_school_04"]
+      "wordIds": [
+        "w_school_06",
+        "w_school_07",
+        "w_school_08",
+        "w_school_09",
+        "w_school_10"
+      ],
+      "sentenceIds": [
+        "s_school_03",
+        "s_school_04"
+      ]
     },
     {
       "id": "level-school-3",
@@ -84,8 +102,17 @@
       "order": 3,
       "title": "每日元氣作息",
       "emoji": "🍱",
-      "wordIds": ["w_school_11", "w_school_12", "w_school_13", "w_school_14", "w_school_15"],
-      "sentenceIds": ["s_school_05", "s_school_06"]
+      "wordIds": [
+        "w_school_11",
+        "w_school_12",
+        "w_school_13",
+        "w_school_14",
+        "w_school_15"
+      ],
+      "sentenceIds": [
+        "s_school_05",
+        "s_school_06"
+      ]
     },
     {
       "id": "level-school-4",
@@ -93,8 +120,17 @@
       "order": 4,
       "title": "校園活力行動",
       "emoji": "📖",
-      "wordIds": ["w_school_16", "w_school_17", "w_school_18", "w_school_19", "w_school_20"],
-      "sentenceIds": ["s_school_07", "s_school_08"]
+      "wordIds": [
+        "w_school_16",
+        "w_school_17",
+        "w_school_18",
+        "w_school_19",
+        "w_school_20"
+      ],
+      "sentenceIds": [
+        "s_school_07",
+        "s_school_08"
+      ]
     },
     {
       "id": "level-school-5",
@@ -102,8 +138,17 @@
       "order": 5,
       "title": "下課快樂時光",
       "emoji": "🎒",
-      "wordIds": ["w_school_21", "w_school_22", "w_school_23", "w_school_24", "w_school_25"],
-      "sentenceIds": ["s_school_09", "s_school_10"]
+      "wordIds": [
+        "w_school_21",
+        "w_school_22",
+        "w_school_23",
+        "w_school_24",
+        "w_school_25"
+      ],
+      "sentenceIds": [
+        "s_school_09",
+        "s_school_10"
+      ]
     },
     {
       "id": "level-town-1",
@@ -111,8 +156,17 @@
       "order": 1,
       "title": "溫馨家裡房間",
       "emoji": "🏠",
-      "wordIds": ["w_town_01", "w_town_02", "w_town_03", "w_town_04", "w_town_05"],
-      "sentenceIds": ["s_town_01", "s_town_02"]
+      "wordIds": [
+        "w_town_01",
+        "w_town_02",
+        "w_town_03",
+        "w_town_04",
+        "w_town_05"
+      ],
+      "sentenceIds": [
+        "s_town_01",
+        "s_town_02"
+      ]
     },
     {
       "id": "level-town-2",
@@ -120,8 +174,17 @@
       "order": 2,
       "title": "家中可愛擺設",
       "emoji": "🛋️",
-      "wordIds": ["w_town_06", "w_town_07", "w_town_08", "w_town_09", "w_town_10"],
-      "sentenceIds": ["s_town_03", "s_town_04"]
+      "wordIds": [
+        "w_town_06",
+        "w_town_07",
+        "w_town_08",
+        "w_town_09",
+        "w_town_10"
+      ],
+      "sentenceIds": [
+        "s_town_03",
+        "s_town_04"
+      ]
     },
     {
       "id": "level-town-3",
@@ -129,8 +192,17 @@
       "order": 3,
       "title": "逛逛快樂城鎮",
       "emoji": "🌳",
-      "wordIds": ["w_town_11", "w_town_12", "w_town_13", "w_town_14", "w_town_15"],
-      "sentenceIds": ["s_town_05", "s_town_06"]
+      "wordIds": [
+        "w_town_11",
+        "w_town_12",
+        "w_town_13",
+        "w_town_14",
+        "w_town_15"
+      ],
+      "sentenceIds": [
+        "s_town_05",
+        "s_town_06"
+      ]
     },
     {
       "id": "level-town-4",
@@ -138,8 +210,17 @@
       "order": 4,
       "title": "酷炫交通工具",
       "emoji": "🚌",
-      "wordIds": ["w_town_16", "w_town_17", "w_town_18", "w_town_19", "w_town_20"],
-      "sentenceIds": ["s_town_07", "s_town_08"]
+      "wordIds": [
+        "w_town_16",
+        "w_town_17",
+        "w_town_18",
+        "w_town_19",
+        "w_town_20"
+      ],
+      "sentenceIds": [
+        "s_town_07",
+        "s_town_08"
+      ]
     },
     {
       "id": "level-town-5",
@@ -147,8 +228,17 @@
       "order": 5,
       "title": "躲貓貓位置探險",
       "emoji": "📍",
-      "wordIds": ["w_town_21", "w_town_22", "w_town_23", "w_town_24", "w_town_25"],
-      "sentenceIds": ["s_town_09", "s_town_10"]
+      "wordIds": [
+        "w_town_21",
+        "w_town_22",
+        "w_town_23",
+        "w_town_24",
+        "w_town_25"
+      ],
+      "sentenceIds": [
+        "s_town_09",
+        "s_town_10"
+      ]
     },
     {
       "id": "level-weather-1",
@@ -156,8 +246,17 @@
       "order": 1,
       "title": "氣象小主播",
       "emoji": "🌤️",
-      "wordIds": ["w_weather_01", "w_weather_02", "w_weather_03", "w_weather_04", "w_weather_05"],
-      "sentenceIds": ["s_weather_01", "s_weather_02"]
+      "wordIds": [
+        "w_weather_01",
+        "w_weather_02",
+        "w_weather_03",
+        "w_weather_04",
+        "w_weather_05"
+      ],
+      "sentenceIds": [
+        "s_weather_01",
+        "s_weather_02"
+      ]
     },
     {
       "id": "level-weather-2",
@@ -165,8 +264,17 @@
       "order": 2,
       "title": "冷暖好溫度",
       "emoji": "🏖️",
-      "wordIds": ["w_weather_06", "w_weather_07", "w_weather_08", "w_weather_09", "w_weather_10"],
-      "sentenceIds": ["s_weather_03", "s_weather_04"]
+      "wordIds": [
+        "w_weather_06",
+        "w_weather_07",
+        "w_weather_08",
+        "w_weather_09",
+        "w_weather_10"
+      ],
+      "sentenceIds": [
+        "s_weather_03",
+        "s_weather_04"
+      ]
     },
     {
       "id": "level-weather-3",
@@ -174,8 +282,17 @@
       "order": 3,
       "title": "心情表情包",
       "emoji": "😊",
-      "wordIds": ["w_weather_11", "w_weather_12", "w_weather_13", "w_weather_14", "w_weather_15"],
-      "sentenceIds": ["s_weather_05", "s_weather_06"]
+      "wordIds": [
+        "w_weather_11",
+        "w_weather_12",
+        "w_weather_13",
+        "w_weather_14",
+        "w_weather_15"
+      ],
+      "sentenceIds": [
+        "s_weather_05",
+        "s_weather_06"
+      ]
     },
     {
       "id": "level-weather-4",
@@ -183,8 +300,17 @@
       "order": 4,
       "title": "週末樂活趣",
       "emoji": "⚽",
-      "wordIds": ["w_weather_16", "w_weather_17", "w_weather_18", "w_weather_19", "w_weather_20"],
-      "sentenceIds": ["s_weather_07", "s_weather_08"]
+      "wordIds": [
+        "w_weather_16",
+        "w_weather_17",
+        "w_weather_18",
+        "w_weather_19",
+        "w_weather_20"
+      ],
+      "sentenceIds": [
+        "s_weather_07",
+        "s_weather_08"
+      ]
     },
     {
       "id": "level-weather-5",
@@ -192,8 +318,17 @@
       "order": 5,
       "title": "美味點心屋",
       "emoji": "🍪",
-      "wordIds": ["w_weather_21", "w_weather_22", "w_weather_23", "w_weather_24", "w_weather_25"],
-      "sentenceIds": ["s_weather_09", "s_weather_10"]
+      "wordIds": [
+        "w_weather_21",
+        "w_weather_22",
+        "w_weather_23",
+        "w_weather_24",
+        "w_weather_25"
+      ],
+      "sentenceIds": [
+        "s_weather_09",
+        "s_weather_10"
+      ]
     }
   ],
   "words": [
@@ -207,7 +342,8 @@
       "emoji": "➗",
       "category": "subject",
       "audioNormal": "audio/normal/w_school_01.m4a",
-      "audioSlow": "audio/slow/w_school_01.m4a"
+      "audioSlow": "audio/slow/w_school_01.m4a",
+      "audioHalf": "./audio/half/w_school_01.m4a"
     },
     {
       "id": "w_school_02",
@@ -219,7 +355,8 @@
       "emoji": "🎵",
       "category": "subject",
       "audioNormal": "audio/normal/w_school_02.m4a",
-      "audioSlow": "audio/slow/w_school_02.m4a"
+      "audioSlow": "audio/slow/w_school_02.m4a",
+      "audioHalf": "./audio/half/w_school_02.m4a"
     },
     {
       "id": "w_school_03",
@@ -231,7 +368,8 @@
       "emoji": "🎨",
       "category": "subject",
       "audioNormal": "audio/normal/w_school_03.m4a",
-      "audioSlow": "audio/slow/w_school_03.m4a"
+      "audioSlow": "audio/slow/w_school_03.m4a",
+      "audioHalf": "./audio/half/w_school_03.m4a"
     },
     {
       "id": "w_school_04",
@@ -243,7 +381,8 @@
       "emoji": "🔬",
       "category": "subject",
       "audioNormal": "audio/normal/w_school_04.m4a",
-      "audioSlow": "audio/slow/w_school_04.m4a"
+      "audioSlow": "audio/slow/w_school_04.m4a",
+      "audioHalf": "./audio/half/w_school_04.m4a"
     },
     {
       "id": "w_school_05",
@@ -255,7 +394,8 @@
       "emoji": "🏫",
       "category": "subject",
       "audioNormal": "audio/normal/w_school_05.m4a",
-      "audioSlow": "audio/slow/w_school_05.m4a"
+      "audioSlow": "audio/slow/w_school_05.m4a",
+      "audioHalf": "./audio/half/w_school_05.m4a"
     },
     {
       "id": "w_school_06",
@@ -267,7 +407,8 @@
       "emoji": "⏰",
       "category": "time",
       "audioNormal": "audio/normal/w_school_06.m4a",
-      "audioSlow": "audio/slow/w_school_06.m4a"
+      "audioSlow": "audio/slow/w_school_06.m4a",
+      "audioHalf": "./audio/half/w_school_06.m4a"
     },
     {
       "id": "w_school_07",
@@ -279,7 +420,8 @@
       "emoji": "🌅",
       "category": "time",
       "audioNormal": "audio/normal/w_school_07.m4a",
-      "audioSlow": "audio/slow/w_school_07.m4a"
+      "audioSlow": "audio/slow/w_school_07.m4a",
+      "audioHalf": "./audio/half/w_school_07.m4a"
     },
     {
       "id": "w_school_08",
@@ -291,7 +433,8 @@
       "emoji": "☀️",
       "category": "time",
       "audioNormal": "audio/normal/w_school_08.m4a",
-      "audioSlow": "audio/slow/w_school_08.m4a"
+      "audioSlow": "audio/slow/w_school_08.m4a",
+      "audioHalf": "./audio/half/w_school_08.m4a"
     },
     {
       "id": "w_school_09",
@@ -303,7 +446,8 @@
       "emoji": "🌆",
       "category": "time",
       "audioNormal": "audio/normal/w_school_09.m4a",
-      "audioSlow": "audio/slow/w_school_09.m4a"
+      "audioSlow": "audio/slow/w_school_09.m4a",
+      "audioHalf": "./audio/half/w_school_09.m4a"
     },
     {
       "id": "w_school_10",
@@ -315,7 +459,8 @@
       "emoji": "🌙",
       "category": "time",
       "audioNormal": "audio/normal/w_school_10.m4a",
-      "audioSlow": "audio/slow/w_school_10.m4a"
+      "audioSlow": "audio/slow/w_school_10.m4a",
+      "audioHalf": "./audio/half/w_school_10.m4a"
     },
     {
       "id": "w_school_11",
@@ -327,7 +472,8 @@
       "emoji": "🛏️",
       "category": "routine",
       "audioNormal": "audio/normal/w_school_11.m4a",
-      "audioSlow": "audio/slow/w_school_11.m4a"
+      "audioSlow": "audio/slow/w_school_11.m4a",
+      "audioHalf": "./audio/half/w_school_11.m4a"
     },
     {
       "id": "w_school_12",
@@ -339,7 +485,8 @@
       "emoji": "🧼",
       "category": "routine",
       "audioNormal": "audio/normal/w_school_12.m4a",
-      "audioSlow": "audio/slow/w_school_12.m4a"
+      "audioSlow": "audio/slow/w_school_12.m4a",
+      "audioHalf": "./audio/half/w_school_12.m4a"
     },
     {
       "id": "w_school_13",
@@ -351,7 +498,8 @@
       "emoji": "🍱",
       "category": "routine",
       "audioNormal": "audio/normal/w_school_13.m4a",
-      "audioSlow": "audio/slow/w_school_13.m4a"
+      "audioSlow": "audio/slow/w_school_13.m4a",
+      "audioHalf": "./audio/half/w_school_13.m4a"
     },
     {
       "id": "w_school_14",
@@ -363,7 +511,8 @@
       "emoji": "🍽️",
       "category": "routine",
       "audioNormal": "audio/normal/w_school_14.m4a",
-      "audioSlow": "audio/slow/w_school_14.m4a"
+      "audioSlow": "audio/slow/w_school_14.m4a",
+      "audioHalf": "./audio/half/w_school_14.m4a"
     },
     {
       "id": "w_school_15",
@@ -375,7 +524,8 @@
       "emoji": "😴",
       "category": "routine",
       "audioNormal": "audio/normal/w_school_15.m4a",
-      "audioSlow": "audio/slow/w_school_15.m4a"
+      "audioSlow": "audio/slow/w_school_15.m4a",
+      "audioHalf": "./audio/half/w_school_15.m4a"
     },
     {
       "id": "w_school_16",
@@ -387,7 +537,8 @@
       "emoji": "📖",
       "category": "activity",
       "audioNormal": "audio/normal/w_school_16.m4a",
-      "audioSlow": "audio/slow/w_school_16.m4a"
+      "audioSlow": "audio/slow/w_school_16.m4a",
+      "audioHalf": "./audio/half/w_school_16.m4a"
     },
     {
       "id": "w_school_17",
@@ -399,7 +550,8 @@
       "emoji": "✏️",
       "category": "activity",
       "audioNormal": "audio/normal/w_school_17.m4a",
-      "audioSlow": "audio/slow/w_school_17.m4a"
+      "audioSlow": "audio/slow/w_school_17.m4a",
+      "audioHalf": "./audio/half/w_school_17.m4a"
     },
     {
       "id": "w_school_18",
@@ -411,7 +563,8 @@
       "emoji": "🎤",
       "category": "activity",
       "audioNormal": "audio/normal/w_school_18.m4a",
-      "audioSlow": "audio/slow/w_school_18.m4a"
+      "audioSlow": "audio/slow/w_school_18.m4a",
+      "audioHalf": "./audio/half/w_school_18.m4a"
     },
     {
       "id": "w_school_19",
@@ -423,7 +576,8 @@
       "emoji": "🖍️",
       "category": "activity",
       "audioNormal": "audio/normal/w_school_19.m4a",
-      "audioSlow": "audio/slow/w_school_19.m4a"
+      "audioSlow": "audio/slow/w_school_19.m4a",
+      "audioHalf": "./audio/half/w_school_19.m4a"
     },
     {
       "id": "w_school_20",
@@ -435,7 +589,8 @@
       "emoji": "📚",
       "category": "activity",
       "audioNormal": "audio/normal/w_school_20.m4a",
-      "audioSlow": "audio/slow/w_school_20.m4a"
+      "audioSlow": "audio/slow/w_school_20.m4a",
+      "audioHalf": "./audio/half/w_school_20.m4a"
     },
     {
       "id": "w_school_21",
@@ -447,7 +602,8 @@
       "emoji": "🎒",
       "category": "school",
       "audioNormal": "audio/normal/w_school_21.m4a",
-      "audioSlow": "audio/slow/w_school_21.m4a"
+      "audioSlow": "audio/slow/w_school_21.m4a",
+      "audioHalf": "./audio/half/w_school_21.m4a"
     },
     {
       "id": "w_school_22",
@@ -459,7 +615,8 @@
       "emoji": "👩‍🏫",
       "category": "school",
       "audioNormal": "audio/normal/w_school_22.m4a",
-      "audioSlow": "audio/slow/w_school_22.m4a"
+      "audioSlow": "audio/slow/w_school_22.m4a",
+      "audioHalf": "./audio/half/w_school_22.m4a"
     },
     {
       "id": "w_school_23",
@@ -471,7 +628,8 @@
       "emoji": "🧑‍🎓",
       "category": "school",
       "audioNormal": "audio/normal/w_school_23.m4a",
-      "audioSlow": "audio/slow/w_school_23.m4a"
+      "audioSlow": "audio/slow/w_school_23.m4a",
+      "audioHalf": "./audio/half/w_school_23.m4a"
     },
     {
       "id": "w_school_24",
@@ -483,7 +641,8 @@
       "emoji": "🪑",
       "category": "school",
       "audioNormal": "audio/normal/w_school_24.m4a",
-      "audioSlow": "audio/slow/w_school_24.m4a"
+      "audioSlow": "audio/slow/w_school_24.m4a",
+      "audioHalf": "./audio/half/w_school_24.m4a"
     },
     {
       "id": "w_school_25",
@@ -495,7 +654,8 @@
       "emoji": "📝",
       "category": "school",
       "audioNormal": "audio/normal/w_school_25.m4a",
-      "audioSlow": "audio/slow/w_school_25.m4a"
+      "audioSlow": "audio/slow/w_school_25.m4a",
+      "audioHalf": "./audio/half/w_school_25.m4a"
     },
     {
       "id": "w_town_01",
@@ -507,7 +667,8 @@
       "emoji": "🏠",
       "category": "room",
       "audioNormal": "audio/normal/w_town_01.m4a",
-      "audioSlow": "audio/slow/w_town_01.m4a"
+      "audioSlow": "audio/slow/w_town_01.m4a",
+      "audioHalf": "./audio/half/w_town_01.m4a"
     },
     {
       "id": "w_town_02",
@@ -519,7 +680,8 @@
       "emoji": "🛏️",
       "category": "room",
       "audioNormal": "audio/normal/w_town_02.m4a",
-      "audioSlow": "audio/slow/w_town_02.m4a"
+      "audioSlow": "audio/slow/w_town_02.m4a",
+      "audioHalf": "./audio/half/w_town_02.m4a"
     },
     {
       "id": "w_town_03",
@@ -531,7 +693,8 @@
       "emoji": "🍳",
       "category": "room",
       "audioNormal": "audio/normal/w_town_03.m4a",
-      "audioSlow": "audio/slow/w_town_03.m4a"
+      "audioSlow": "audio/slow/w_town_03.m4a",
+      "audioHalf": "./audio/half/w_town_03.m4a"
     },
     {
       "id": "w_town_04",
@@ -543,7 +706,8 @@
       "emoji": "🛁",
       "category": "room",
       "audioNormal": "audio/normal/w_town_04.m4a",
-      "audioSlow": "audio/slow/w_town_04.m4a"
+      "audioSlow": "audio/slow/w_town_04.m4a",
+      "audioHalf": "./audio/half/w_town_04.m4a"
     },
     {
       "id": "w_town_05",
@@ -555,7 +719,8 @@
       "emoji": "🌻",
       "category": "room",
       "audioNormal": "audio/normal/w_town_05.m4a",
-      "audioSlow": "audio/slow/w_town_05.m4a"
+      "audioSlow": "audio/slow/w_town_05.m4a",
+      "audioHalf": "./audio/half/w_town_05.m4a"
     },
     {
       "id": "w_town_06",
@@ -567,7 +732,8 @@
       "emoji": "🛋️",
       "category": "furniture",
       "audioNormal": "audio/normal/w_town_06.m4a",
-      "audioSlow": "audio/slow/w_town_06.m4a"
+      "audioSlow": "audio/slow/w_town_06.m4a",
+      "audioHalf": "./audio/half/w_town_06.m4a"
     },
     {
       "id": "w_town_07",
@@ -579,7 +745,8 @@
       "emoji": "🪵",
       "category": "furniture",
       "audioNormal": "audio/normal/w_town_07.m4a",
-      "audioSlow": "audio/slow/w_town_07.m4a"
+      "audioSlow": "audio/slow/w_town_07.m4a",
+      "audioHalf": "./audio/half/w_town_07.m4a"
     },
     {
       "id": "w_town_08",
@@ -591,7 +758,8 @@
       "emoji": "💡",
       "category": "furniture",
       "audioNormal": "audio/normal/w_town_08.m4a",
-      "audioSlow": "audio/slow/w_town_08.m4a"
+      "audioSlow": "audio/slow/w_town_08.m4a",
+      "audioHalf": "./audio/half/w_town_08.m4a"
     },
     {
       "id": "w_town_09",
@@ -603,7 +771,8 @@
       "emoji": "🪟",
       "category": "furniture",
       "audioNormal": "audio/normal/w_town_09.m4a",
-      "audioSlow": "audio/slow/w_town_09.m4a"
+      "audioSlow": "audio/slow/w_town_09.m4a",
+      "audioHalf": "./audio/half/w_town_09.m4a"
     },
     {
       "id": "w_town_10",
@@ -615,7 +784,8 @@
       "emoji": "🚪",
       "category": "furniture",
       "audioNormal": "audio/normal/w_town_10.m4a",
-      "audioSlow": "audio/slow/w_town_10.m4a"
+      "audioSlow": "audio/slow/w_town_10.m4a",
+      "audioHalf": "./audio/half/w_town_10.m4a"
     },
     {
       "id": "w_town_11",
@@ -627,7 +797,8 @@
       "emoji": "🌳",
       "category": "place",
       "audioNormal": "audio/normal/w_town_11.m4a",
-      "audioSlow": "audio/slow/w_town_11.m4a"
+      "audioSlow": "audio/slow/w_town_11.m4a",
+      "audioHalf": "./audio/half/w_town_11.m4a"
     },
     {
       "id": "w_town_12",
@@ -639,7 +810,8 @@
       "emoji": "🦁",
       "category": "place",
       "audioNormal": "audio/normal/w_town_12.m4a",
-      "audioSlow": "audio/slow/w_town_12.m4a"
+      "audioSlow": "audio/slow/w_town_12.m4a",
+      "audioHalf": "./audio/half/w_town_12.m4a"
     },
     {
       "id": "w_town_13",
@@ -651,7 +823,8 @@
       "emoji": "📚",
       "category": "place",
       "audioNormal": "audio/normal/w_town_13.m4a",
-      "audioSlow": "audio/slow/w_town_13.m4a"
+      "audioSlow": "audio/slow/w_town_13.m4a",
+      "audioHalf": "./audio/half/w_town_13.m4a"
     },
     {
       "id": "w_town_14",
@@ -663,7 +836,8 @@
       "emoji": "🏪",
       "category": "place",
       "audioNormal": "audio/normal/w_town_14.m4a",
-      "audioSlow": "audio/slow/w_town_14.m4a"
+      "audioSlow": "audio/slow/w_town_14.m4a",
+      "audioHalf": "./audio/half/w_town_14.m4a"
     },
     {
       "id": "w_town_15",
@@ -675,7 +849,8 @@
       "emoji": "🏥",
       "category": "place",
       "audioNormal": "audio/normal/w_town_15.m4a",
-      "audioSlow": "audio/slow/w_town_15.m4a"
+      "audioSlow": "audio/slow/w_town_15.m4a",
+      "audioHalf": "./audio/half/w_town_15.m4a"
     },
     {
       "id": "w_town_16",
@@ -687,7 +862,8 @@
       "emoji": "🚌",
       "category": "transport",
       "audioNormal": "audio/normal/w_town_16.m4a",
-      "audioSlow": "audio/slow/w_town_16.m4a"
+      "audioSlow": "audio/slow/w_town_16.m4a",
+      "audioHalf": "./audio/half/w_town_16.m4a"
     },
     {
       "id": "w_town_17",
@@ -699,7 +875,8 @@
       "emoji": "🚲",
       "category": "transport",
       "audioNormal": "audio/normal/w_town_17.m4a",
-      "audioSlow": "audio/slow/w_town_17.m4a"
+      "audioSlow": "audio/slow/w_town_17.m4a",
+      "audioHalf": "./audio/half/w_town_17.m4a"
     },
     {
       "id": "w_town_18",
@@ -711,7 +888,8 @@
       "emoji": "🚆",
       "category": "transport",
       "audioNormal": "audio/normal/w_town_18.m4a",
-      "audioSlow": "audio/slow/w_town_18.m4a"
+      "audioSlow": "audio/slow/w_town_18.m4a",
+      "audioHalf": "./audio/half/w_town_18.m4a"
     },
     {
       "id": "w_town_19",
@@ -723,7 +901,8 @@
       "emoji": "🚗",
       "category": "transport",
       "audioNormal": "audio/normal/w_town_19.m4a",
-      "audioSlow": "audio/slow/w_town_19.m4a"
+      "audioSlow": "audio/slow/w_town_19.m4a",
+      "audioHalf": "./audio/half/w_town_19.m4a"
     },
     {
       "id": "w_town_20",
@@ -735,7 +914,8 @@
       "emoji": "🚕",
       "category": "transport",
       "audioNormal": "audio/normal/w_town_20.m4a",
-      "audioSlow": "audio/slow/w_town_20.m4a"
+      "audioSlow": "audio/slow/w_town_20.m4a",
+      "audioHalf": "./audio/half/w_town_20.m4a"
     },
     {
       "id": "w_town_21",
@@ -747,7 +927,8 @@
       "emoji": "⬇️",
       "category": "preposition",
       "audioNormal": "audio/normal/w_town_21.m4a",
-      "audioSlow": "audio/slow/w_town_21.m4a"
+      "audioSlow": "audio/slow/w_town_21.m4a",
+      "audioHalf": "./audio/half/w_town_21.m4a"
     },
     {
       "id": "w_town_22",
@@ -759,7 +940,8 @@
       "emoji": "📍",
       "category": "preposition",
       "audioNormal": "audio/normal/w_town_22.m4a",
-      "audioSlow": "audio/slow/w_town_22.m4a"
+      "audioSlow": "audio/slow/w_town_22.m4a",
+      "audioHalf": "./audio/half/w_town_22.m4a"
     },
     {
       "id": "w_town_23",
@@ -771,7 +953,8 @@
       "emoji": "🙈",
       "category": "preposition",
       "audioNormal": "audio/normal/w_town_23.m4a",
-      "audioSlow": "audio/slow/w_town_23.m4a"
+      "audioSlow": "audio/slow/w_town_23.m4a",
+      "audioHalf": "./audio/half/w_town_23.m4a"
     },
     {
       "id": "w_town_24",
@@ -783,7 +966,8 @@
       "emoji": "📦",
       "category": "preposition",
       "audioNormal": "audio/normal/w_town_24.m4a",
-      "audioSlow": "audio/slow/w_town_24.m4a"
+      "audioSlow": "audio/slow/w_town_24.m4a",
+      "audioHalf": "./audio/half/w_town_24.m4a"
     },
     {
       "id": "w_town_25",
@@ -795,7 +979,8 @@
       "emoji": "🏡",
       "category": "preposition",
       "audioNormal": "audio/normal/w_town_25.m4a",
-      "audioSlow": "audio/slow/w_town_25.m4a"
+      "audioSlow": "audio/slow/w_town_25.m4a",
+      "audioHalf": "./audio/half/w_town_25.m4a"
     },
     {
       "id": "w_weather_01",
@@ -807,7 +992,8 @@
       "emoji": "☀️",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_01.m4a",
-      "audioSlow": "audio/slow/w_weather_01.m4a"
+      "audioSlow": "audio/slow/w_weather_01.m4a",
+      "audioHalf": "./audio/half/w_weather_01.m4a"
     },
     {
       "id": "w_weather_02",
@@ -819,7 +1005,8 @@
       "emoji": "🌧️",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_02.m4a",
-      "audioSlow": "audio/slow/w_weather_02.m4a"
+      "audioSlow": "audio/slow/w_weather_02.m4a",
+      "audioHalf": "./audio/half/w_weather_02.m4a"
     },
     {
       "id": "w_weather_03",
@@ -831,7 +1018,8 @@
       "emoji": "💨",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_03.m4a",
-      "audioSlow": "audio/slow/w_weather_03.m4a"
+      "audioSlow": "audio/slow/w_weather_03.m4a",
+      "audioHalf": "./audio/half/w_weather_03.m4a"
     },
     {
       "id": "w_weather_04",
@@ -843,7 +1031,8 @@
       "emoji": "☁️",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_04.m4a",
-      "audioSlow": "audio/slow/w_weather_04.m4a"
+      "audioSlow": "audio/slow/w_weather_04.m4a",
+      "audioHalf": "./audio/half/w_weather_04.m4a"
     },
     {
       "id": "w_weather_05",
@@ -855,7 +1044,8 @@
       "emoji": "❄️",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_05.m4a",
-      "audioSlow": "audio/slow/w_weather_05.m4a"
+      "audioSlow": "audio/slow/w_weather_05.m4a",
+      "audioHalf": "./audio/half/w_weather_05.m4a"
     },
     {
       "id": "w_weather_06",
@@ -867,7 +1057,8 @@
       "emoji": "🔥",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_06.m4a",
-      "audioSlow": "audio/slow/w_weather_06.m4a"
+      "audioSlow": "audio/slow/w_weather_06.m4a",
+      "audioHalf": "./audio/half/w_weather_06.m4a"
     },
     {
       "id": "w_weather_07",
@@ -879,7 +1070,8 @@
       "emoji": "🧊",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_07.m4a",
-      "audioSlow": "audio/slow/w_weather_07.m4a"
+      "audioSlow": "audio/slow/w_weather_07.m4a",
+      "audioHalf": "./audio/half/w_weather_07.m4a"
     },
     {
       "id": "w_weather_08",
@@ -891,7 +1083,8 @@
       "emoji": "🌷",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_08.m4a",
-      "audioSlow": "audio/slow/w_weather_08.m4a"
+      "audioSlow": "audio/slow/w_weather_08.m4a",
+      "audioHalf": "./audio/half/w_weather_08.m4a"
     },
     {
       "id": "w_weather_09",
@@ -903,7 +1096,8 @@
       "emoji": "🍂",
       "category": "weather",
       "audioNormal": "audio/normal/w_weather_09.m4a",
-      "audioSlow": "audio/slow/w_weather_09.m4a"
+      "audioSlow": "audio/slow/w_weather_09.m4a",
+      "audioHalf": "./audio/half/w_weather_09.m4a"
     },
     {
       "id": "w_weather_10",
@@ -915,7 +1109,8 @@
       "emoji": "🏖️",
       "category": "season",
       "audioNormal": "audio/normal/w_weather_10.m4a",
-      "audioSlow": "audio/slow/w_weather_10.m4a"
+      "audioSlow": "audio/slow/w_weather_10.m4a",
+      "audioHalf": "./audio/half/w_weather_10.m4a"
     },
     {
       "id": "w_weather_11",
@@ -927,7 +1122,8 @@
       "emoji": "😊",
       "category": "feeling",
       "audioNormal": "audio/normal/w_weather_11.m4a",
-      "audioSlow": "audio/slow/w_weather_11.m4a"
+      "audioSlow": "audio/slow/w_weather_11.m4a",
+      "audioHalf": "./audio/half/w_weather_11.m4a"
     },
     {
       "id": "w_weather_12",
@@ -939,7 +1135,8 @@
       "emoji": "😢",
       "category": "feeling",
       "audioNormal": "audio/normal/w_weather_12.m4a",
-      "audioSlow": "audio/slow/w_weather_12.m4a"
+      "audioSlow": "audio/slow/w_weather_12.m4a",
+      "audioHalf": "./audio/half/w_weather_12.m4a"
     },
     {
       "id": "w_weather_13",
@@ -951,7 +1148,8 @@
       "emoji": "😠",
       "category": "feeling",
       "audioNormal": "audio/normal/w_weather_13.m4a",
-      "audioSlow": "audio/slow/w_weather_13.m4a"
+      "audioSlow": "audio/slow/w_weather_13.m4a",
+      "audioHalf": "./audio/half/w_weather_13.m4a"
     },
     {
       "id": "w_weather_14",
@@ -963,7 +1161,8 @@
       "emoji": "😫",
       "category": "feeling",
       "audioNormal": "audio/normal/w_weather_14.m4a",
-      "audioSlow": "audio/slow/w_weather_14.m4a"
+      "audioSlow": "audio/slow/w_weather_14.m4a",
+      "audioHalf": "./audio/half/w_weather_14.m4a"
     },
     {
       "id": "w_weather_15",
@@ -975,7 +1174,8 @@
       "emoji": "😋",
       "category": "feeling",
       "audioNormal": "audio/normal/w_weather_15.m4a",
-      "audioSlow": "audio/slow/w_weather_15.m4a"
+      "audioSlow": "audio/slow/w_weather_15.m4a",
+      "audioHalf": "./audio/half/w_weather_15.m4a"
     },
     {
       "id": "w_weather_16",
@@ -987,7 +1187,8 @@
       "emoji": "🏊",
       "category": "hobby",
       "audioNormal": "audio/normal/w_weather_16.m4a",
-      "audioSlow": "audio/slow/w_weather_16.m4a"
+      "audioSlow": "audio/slow/w_weather_16.m4a",
+      "audioHalf": "./audio/half/w_weather_16.m4a"
     },
     {
       "id": "w_weather_17",
@@ -999,7 +1200,8 @@
       "emoji": "💃",
       "category": "hobby",
       "audioNormal": "audio/normal/w_weather_17.m4a",
-      "audioSlow": "audio/slow/w_weather_17.m4a"
+      "audioSlow": "audio/slow/w_weather_17.m4a",
+      "audioHalf": "./audio/half/w_weather_17.m4a"
     },
     {
       "id": "w_weather_18",
@@ -1011,7 +1213,8 @@
       "emoji": "⛺",
       "category": "hobby",
       "audioNormal": "audio/normal/w_weather_18.m4a",
-      "audioSlow": "audio/slow/w_weather_18.m4a"
+      "audioSlow": "audio/slow/w_weather_18.m4a",
+      "audioHalf": "./audio/half/w_weather_18.m4a"
     },
     {
       "id": "w_weather_19",
@@ -1023,7 +1226,8 @@
       "emoji": "🧺",
       "category": "hobby",
       "audioNormal": "audio/normal/w_weather_19.m4a",
-      "audioSlow": "audio/slow/w_weather_19.m4a"
+      "audioSlow": "audio/slow/w_weather_19.m4a",
+      "audioHalf": "./audio/half/w_weather_19.m4a"
     },
     {
       "id": "w_weather_20",
@@ -1035,7 +1239,8 @@
       "emoji": "⚽",
       "category": "hobby",
       "audioNormal": "audio/normal/w_weather_20.m4a",
-      "audioSlow": "audio/slow/w_weather_20.m4a"
+      "audioSlow": "audio/slow/w_weather_20.m4a",
+      "audioHalf": "./audio/half/w_weather_20.m4a"
     },
     {
       "id": "w_weather_21",
@@ -1047,7 +1252,8 @@
       "emoji": "🧃",
       "category": "food",
       "audioNormal": "audio/normal/w_weather_21.m4a",
-      "audioSlow": "audio/slow/w_weather_21.m4a"
+      "audioSlow": "audio/slow/w_weather_21.m4a",
+      "audioHalf": "./audio/half/w_weather_21.m4a"
     },
     {
       "id": "w_weather_22",
@@ -1059,7 +1265,8 @@
       "emoji": "🍞",
       "category": "food",
       "audioNormal": "audio/normal/w_weather_22.m4a",
-      "audioSlow": "audio/slow/w_weather_22.m4a"
+      "audioSlow": "audio/slow/w_weather_22.m4a",
+      "audioHalf": "./audio/half/w_weather_22.m4a"
     },
     {
       "id": "w_weather_23",
@@ -1071,7 +1278,8 @@
       "emoji": "🍜",
       "category": "food",
       "audioNormal": "audio/normal/w_weather_23.m4a",
-      "audioSlow": "audio/slow/w_weather_23.m4a"
+      "audioSlow": "audio/slow/w_weather_23.m4a",
+      "audioHalf": "./audio/half/w_weather_23.m4a"
     },
     {
       "id": "w_weather_24",
@@ -1083,7 +1291,8 @@
       "emoji": "🥗",
       "category": "food",
       "audioNormal": "audio/normal/w_weather_24.m4a",
-      "audioSlow": "audio/slow/w_weather_24.m4a"
+      "audioSlow": "audio/slow/w_weather_24.m4a",
+      "audioHalf": "./audio/half/w_weather_24.m4a"
     },
     {
       "id": "w_weather_25",
@@ -1095,7 +1304,8 @@
       "emoji": "🍪",
       "category": "food",
       "audioNormal": "audio/normal/w_weather_25.m4a",
-      "audioSlow": "audio/slow/w_weather_25.m4a"
+      "audioSlow": "audio/slow/w_weather_25.m4a",
+      "audioHalf": "./audio/half/w_weather_25.m4a"
     }
   ],
   "sentences": [
@@ -1105,10 +1315,16 @@
       "levelId": "level-school-1",
       "en": "I like music class.",
       "zh": "我喜歡音樂課。",
-      "tokens": ["I", "like", "music", "class."],
+      "tokens": [
+        "I",
+        "like",
+        "music",
+        "class."
+      ],
       "emoji": "🎵",
       "audioNormal": "audio/normal/s_school_01.m4a",
-      "audioSlow": "audio/slow/s_school_01.m4a"
+      "audioSlow": "audio/slow/s_school_01.m4a",
+      "audioHalf": "./audio/half/s_school_01.m4a"
     },
     {
       "id": "s_school_02",
@@ -1116,10 +1332,17 @@
       "levelId": "level-school-1",
       "en": "Math and art are fun!",
       "zh": "數學和美術都很好玩！",
-      "tokens": ["Math", "and", "art", "are", "fun!"],
+      "tokens": [
+        "Math",
+        "and",
+        "art",
+        "are",
+        "fun!"
+      ],
       "emoji": "🎨",
       "audioNormal": "audio/normal/s_school_02.m4a",
-      "audioSlow": "audio/slow/s_school_02.m4a"
+      "audioSlow": "audio/slow/s_school_02.m4a",
+      "audioHalf": "./audio/half/s_school_02.m4a"
     },
     {
       "id": "s_school_03",
@@ -1127,10 +1350,17 @@
       "levelId": "level-school-2",
       "en": "What time is it now?",
       "zh": "現在幾點鐘？",
-      "tokens": ["What", "time", "is", "it", "now?"],
+      "tokens": [
+        "What",
+        "time",
+        "is",
+        "it",
+        "now?"
+      ],
       "emoji": "⏰",
       "audioNormal": "audio/normal/s_school_03.m4a",
-      "audioSlow": "audio/slow/s_school_03.m4a"
+      "audioSlow": "audio/slow/s_school_03.m4a",
+      "audioHalf": "./audio/half/s_school_03.m4a"
     },
     {
       "id": "s_school_04",
@@ -1138,10 +1368,17 @@
       "levelId": "level-school-2",
       "en": "Good morning, my dear friend!",
       "zh": "早安，我親愛的朋友！",
-      "tokens": ["Good", "morning,", "my", "dear", "friend!"],
+      "tokens": [
+        "Good",
+        "morning,",
+        "my",
+        "dear",
+        "friend!"
+      ],
       "emoji": "🌅",
       "audioNormal": "audio/normal/s_school_04.m4a",
-      "audioSlow": "audio/slow/s_school_04.m4a"
+      "audioSlow": "audio/slow/s_school_04.m4a",
+      "audioHalf": "./audio/half/s_school_04.m4a"
     },
     {
       "id": "s_school_05",
@@ -1149,10 +1386,17 @@
       "levelId": "level-school-3",
       "en": "It is time for lunch.",
       "zh": "該吃午餐的時間到了。",
-      "tokens": ["It", "is", "time", "for", "lunch."],
+      "tokens": [
+        "It",
+        "is",
+        "time",
+        "for",
+        "lunch."
+      ],
       "emoji": "🍱",
       "audioNormal": "audio/normal/s_school_05.m4a",
-      "audioSlow": "audio/slow/s_school_05.m4a"
+      "audioSlow": "audio/slow/s_school_05.m4a",
+      "audioHalf": "./audio/half/s_school_05.m4a"
     },
     {
       "id": "s_school_06",
@@ -1160,10 +1404,17 @@
       "levelId": "level-school-3",
       "en": "I sleep early at night.",
       "zh": "我晚上都很早睡覺。",
-      "tokens": ["I", "sleep", "early", "at", "night."],
+      "tokens": [
+        "I",
+        "sleep",
+        "early",
+        "at",
+        "night."
+      ],
       "emoji": "😴",
       "audioNormal": "audio/normal/s_school_06.m4a",
-      "audioSlow": "audio/slow/s_school_06.m4a"
+      "audioSlow": "audio/slow/s_school_06.m4a",
+      "audioHalf": "./audio/half/s_school_06.m4a"
     },
     {
       "id": "s_school_07",
@@ -1171,10 +1422,17 @@
       "levelId": "level-school-4",
       "en": "She can read this book.",
       "zh": "她會讀這本書。",
-      "tokens": ["She", "can", "read", "this", "book."],
+      "tokens": [
+        "She",
+        "can",
+        "read",
+        "this",
+        "book."
+      ],
       "emoji": "📖",
       "audioNormal": "audio/normal/s_school_07.m4a",
-      "audioSlow": "audio/slow/s_school_07.m4a"
+      "audioSlow": "audio/slow/s_school_07.m4a",
+      "audioHalf": "./audio/half/s_school_07.m4a"
     },
     {
       "id": "s_school_08",
@@ -1182,10 +1440,17 @@
       "levelId": "level-school-4",
       "en": "We sing and draw together.",
       "zh": "我們一起唱歌和畫畫。",
-      "tokens": ["We", "sing", "and", "draw", "together."],
+      "tokens": [
+        "We",
+        "sing",
+        "and",
+        "draw",
+        "together."
+      ],
       "emoji": "🎤",
       "audioNormal": "audio/normal/s_school_08.m4a",
-      "audioSlow": "audio/slow/s_school_08.m4a"
+      "audioSlow": "audio/slow/s_school_08.m4a",
+      "audioHalf": "./audio/half/s_school_08.m4a"
     },
     {
       "id": "s_school_09",
@@ -1193,10 +1458,17 @@
       "levelId": "level-school-5",
       "en": "My teacher is very kind.",
       "zh": "我的老師非常親切。",
-      "tokens": ["My", "teacher", "is", "very", "kind."],
+      "tokens": [
+        "My",
+        "teacher",
+        "is",
+        "very",
+        "kind."
+      ],
       "emoji": "👩‍🏫",
       "audioNormal": "audio/normal/s_school_09.m4a",
-      "audioSlow": "audio/slow/s_school_09.m4a"
+      "audioSlow": "audio/slow/s_school_09.m4a",
+      "audioHalf": "./audio/half/s_school_09.m4a"
     },
     {
       "id": "s_school_10",
@@ -1204,10 +1476,17 @@
       "levelId": "level-school-5",
       "en": "I do my homework first.",
       "zh": "我先把回家作業寫完。",
-      "tokens": ["I", "do", "my", "homework", "first."],
+      "tokens": [
+        "I",
+        "do",
+        "my",
+        "homework",
+        "first."
+      ],
       "emoji": "📝",
       "audioNormal": "audio/normal/s_school_10.m4a",
-      "audioSlow": "audio/slow/s_school_10.m4a"
+      "audioSlow": "audio/slow/s_school_10.m4a",
+      "audioHalf": "./audio/half/s_school_10.m4a"
     },
     {
       "id": "s_town_01",
@@ -1215,10 +1494,17 @@
       "levelId": "level-town-1",
       "en": "Dad is in the kitchen.",
       "zh": "爸爸在廚房裡。",
-      "tokens": ["Dad", "is", "in", "the", "kitchen."],
+      "tokens": [
+        "Dad",
+        "is",
+        "in",
+        "the",
+        "kitchen."
+      ],
       "emoji": "🍳",
       "audioNormal": "audio/normal/s_town_01.m4a",
-      "audioSlow": "audio/slow/s_town_01.m4a"
+      "audioSlow": "audio/slow/s_town_01.m4a",
+      "audioHalf": "./audio/half/s_town_01.m4a"
     },
     {
       "id": "s_town_02",
@@ -1226,10 +1512,17 @@
       "levelId": "level-town-1",
       "en": "My bedroom is very clean.",
       "zh": "我的臥室非常乾淨。",
-      "tokens": ["My", "bedroom", "is", "very", "clean."],
+      "tokens": [
+        "My",
+        "bedroom",
+        "is",
+        "very",
+        "clean."
+      ],
       "emoji": "🛏️",
       "audioNormal": "audio/normal/s_town_02.m4a",
-      "audioSlow": "audio/slow/s_town_02.m4a"
+      "audioSlow": "audio/slow/s_town_02.m4a",
+      "audioHalf": "./audio/half/s_town_02.m4a"
     },
     {
       "id": "s_town_03",
@@ -1237,10 +1530,17 @@
       "levelId": "level-town-2",
       "en": "Please open the big window.",
       "zh": "請打開那扇大窗戶。",
-      "tokens": ["Please", "open", "the", "big", "window."],
+      "tokens": [
+        "Please",
+        "open",
+        "the",
+        "big",
+        "window."
+      ],
       "emoji": "🪟",
       "audioNormal": "audio/normal/s_town_03.m4a",
-      "audioSlow": "audio/slow/s_town_03.m4a"
+      "audioSlow": "audio/slow/s_town_03.m4a",
+      "audioHalf": "./audio/half/s_town_03.m4a"
     },
     {
       "id": "s_town_04",
@@ -1248,10 +1548,18 @@
       "levelId": "level-town-2",
       "en": "Our cat sits on the sofa.",
       "zh": "我們的貓咪坐在沙發上。",
-      "tokens": ["Our", "cat", "sits", "on", "the", "sofa."],
+      "tokens": [
+        "Our",
+        "cat",
+        "sits",
+        "on",
+        "the",
+        "sofa."
+      ],
       "emoji": "🛋️",
       "audioNormal": "audio/normal/s_town_04.m4a",
-      "audioSlow": "audio/slow/s_town_04.m4a"
+      "audioSlow": "audio/slow/s_town_04.m4a",
+      "audioHalf": "./audio/half/s_town_04.m4a"
     },
     {
       "id": "s_town_05",
@@ -1259,10 +1567,18 @@
       "levelId": "level-town-3",
       "en": "Let us go to the zoo!",
       "zh": "我們一起去動物園吧！",
-      "tokens": ["Let", "us", "go", "to", "the", "zoo!"],
+      "tokens": [
+        "Let",
+        "us",
+        "go",
+        "to",
+        "the",
+        "zoo!"
+      ],
       "emoji": "🦁",
       "audioNormal": "audio/normal/s_town_05.m4a",
-      "audioSlow": "audio/slow/s_town_05.m4a"
+      "audioSlow": "audio/slow/s_town_05.m4a",
+      "audioHalf": "./audio/half/s_town_05.m4a"
     },
     {
       "id": "s_town_06",
@@ -1270,10 +1586,17 @@
       "levelId": "level-town-3",
       "en": "Where is the city library?",
       "zh": "市立圖書館在哪裡？",
-      "tokens": ["Where", "is", "the", "city", "library?"],
+      "tokens": [
+        "Where",
+        "is",
+        "the",
+        "city",
+        "library?"
+      ],
       "emoji": "📚",
       "audioNormal": "audio/normal/s_town_06.m4a",
-      "audioSlow": "audio/slow/s_town_06.m4a"
+      "audioSlow": "audio/slow/s_town_06.m4a",
+      "audioHalf": "./audio/half/s_town_06.m4a"
     },
     {
       "id": "s_town_07",
@@ -1281,10 +1604,18 @@
       "levelId": "level-town-4",
       "en": "I go to school by bus.",
       "zh": "我搭公車去上學。",
-      "tokens": ["I", "go", "to", "school", "by", "bus."],
+      "tokens": [
+        "I",
+        "go",
+        "to",
+        "school",
+        "by",
+        "bus."
+      ],
       "emoji": "🚌",
       "audioNormal": "audio/normal/s_town_07.m4a",
-      "audioSlow": "audio/slow/s_town_07.m4a"
+      "audioSlow": "audio/slow/s_town_07.m4a",
+      "audioHalf": "./audio/half/s_town_07.m4a"
     },
     {
       "id": "s_town_08",
@@ -1292,10 +1623,17 @@
       "levelId": "level-town-4",
       "en": "He rides his green bike.",
       "zh": "他騎著他的綠色腳踏車。",
-      "tokens": ["He", "rides", "his", "green", "bike."],
+      "tokens": [
+        "He",
+        "rides",
+        "his",
+        "green",
+        "bike."
+      ],
       "emoji": "🚲",
       "audioNormal": "audio/normal/s_town_08.m4a",
-      "audioSlow": "audio/slow/s_town_08.m4a"
+      "audioSlow": "audio/slow/s_town_08.m4a",
+      "audioHalf": "./audio/half/s_town_08.m4a"
     },
     {
       "id": "s_town_09",
@@ -1303,10 +1641,18 @@
       "levelId": "level-town-5",
       "en": "The ball is under the table.",
       "zh": "那顆球在桌子下面。",
-      "tokens": ["The", "ball", "is", "under", "the", "table."],
+      "tokens": [
+        "The",
+        "ball",
+        "is",
+        "under",
+        "the",
+        "table."
+      ],
       "emoji": "⬇️",
       "audioNormal": "audio/normal/s_town_09.m4a",
-      "audioSlow": "audio/slow/s_town_09.m4a"
+      "audioSlow": "audio/slow/s_town_09.m4a",
+      "audioHalf": "./audio/half/s_town_09.m4a"
     },
     {
       "id": "s_town_10",
@@ -1314,10 +1660,18 @@
       "levelId": "level-town-5",
       "en": "A nice park is near here.",
       "zh": "這附近有一座漂亮的公園。",
-      "tokens": ["A", "nice", "park", "is", "near", "here."],
+      "tokens": [
+        "A",
+        "nice",
+        "park",
+        "is",
+        "near",
+        "here."
+      ],
       "emoji": "📍",
       "audioNormal": "audio/normal/s_town_10.m4a",
-      "audioSlow": "audio/slow/s_town_10.m4a"
+      "audioSlow": "audio/slow/s_town_10.m4a",
+      "audioHalf": "./audio/half/s_town_10.m4a"
     },
     {
       "id": "s_weather_01",
@@ -1325,10 +1679,17 @@
       "levelId": "level-weather-1",
       "en": "How is the weather today?",
       "zh": "今天天氣怎麼樣？",
-      "tokens": ["How", "is", "the", "weather", "today?"],
+      "tokens": [
+        "How",
+        "is",
+        "the",
+        "weather",
+        "today?"
+      ],
       "emoji": "🌤️",
       "audioNormal": "audio/normal/s_weather_01.m4a",
-      "audioSlow": "audio/slow/s_weather_01.m4a"
+      "audioSlow": "audio/slow/s_weather_01.m4a",
+      "audioHalf": "./audio/half/s_weather_01.m4a"
     },
     {
       "id": "s_weather_02",
@@ -1336,10 +1697,17 @@
       "levelId": "level-weather-1",
       "en": "It is sunny and warm.",
       "zh": "天氣晴朗又溫暖。",
-      "tokens": ["It", "is", "sunny", "and", "warm."],
+      "tokens": [
+        "It",
+        "is",
+        "sunny",
+        "and",
+        "warm."
+      ],
       "emoji": "☀️",
       "audioNormal": "audio/normal/s_weather_02.m4a",
-      "audioSlow": "audio/slow/s_weather_02.m4a"
+      "audioSlow": "audio/slow/s_weather_02.m4a",
+      "audioHalf": "./audio/half/s_weather_02.m4a"
     },
     {
       "id": "s_weather_03",
@@ -1347,10 +1715,17 @@
       "levelId": "level-weather-2",
       "en": "Summer days are very hot.",
       "zh": "夏天的日子非常炎熱。",
-      "tokens": ["Summer", "days", "are", "very", "hot."],
+      "tokens": [
+        "Summer",
+        "days",
+        "are",
+        "very",
+        "hot."
+      ],
       "emoji": "🏖️",
       "audioNormal": "audio/normal/s_weather_03.m4a",
-      "audioSlow": "audio/slow/s_weather_03.m4a"
+      "audioSlow": "audio/slow/s_weather_03.m4a",
+      "audioHalf": "./audio/half/s_weather_03.m4a"
     },
     {
       "id": "s_weather_04",
@@ -1358,10 +1733,17 @@
       "levelId": "level-weather-2",
       "en": "Today feels cool and nice.",
       "zh": "今天感覺涼爽又舒服。",
-      "tokens": ["Today", "feels", "cool", "and", "nice."],
+      "tokens": [
+        "Today",
+        "feels",
+        "cool",
+        "and",
+        "nice."
+      ],
       "emoji": "🍂",
       "audioNormal": "audio/normal/s_weather_04.m4a",
-      "audioSlow": "audio/slow/s_weather_04.m4a"
+      "audioSlow": "audio/slow/s_weather_04.m4a",
+      "audioHalf": "./audio/half/s_weather_04.m4a"
     },
     {
       "id": "s_weather_05",
@@ -1369,10 +1751,17 @@
       "levelId": "level-weather-3",
       "en": "Are you happy right now?",
       "zh": "你現在開心嗎？",
-      "tokens": ["Are", "you", "happy", "right", "now?"],
+      "tokens": [
+        "Are",
+        "you",
+        "happy",
+        "right",
+        "now?"
+      ],
       "emoji": "😊",
       "audioNormal": "audio/normal/s_weather_05.m4a",
-      "audioSlow": "audio/slow/s_weather_05.m4a"
+      "audioSlow": "audio/slow/s_weather_05.m4a",
+      "audioHalf": "./audio/half/s_weather_05.m4a"
     },
     {
       "id": "s_weather_06",
@@ -1380,10 +1769,17 @@
       "levelId": "level-weather-3",
       "en": "I feel a little hungry.",
       "zh": "我覺得有一點肚子餓。",
-      "tokens": ["I", "feel", "a", "little", "hungry."],
+      "tokens": [
+        "I",
+        "feel",
+        "a",
+        "little",
+        "hungry."
+      ],
       "emoji": "😋",
       "audioNormal": "audio/normal/s_weather_06.m4a",
-      "audioSlow": "audio/slow/s_weather_06.m4a"
+      "audioSlow": "audio/slow/s_weather_06.m4a",
+      "audioHalf": "./audio/half/s_weather_06.m4a"
     },
     {
       "id": "s_weather_07",
@@ -1391,10 +1787,17 @@
       "levelId": "level-weather-4",
       "en": "We can swim in summer.",
       "zh": "我們可以在夏天游泳。",
-      "tokens": ["We", "can", "swim", "in", "summer."],
+      "tokens": [
+        "We",
+        "can",
+        "swim",
+        "in",
+        "summer."
+      ],
       "emoji": "🏊",
       "audioNormal": "audio/normal/s_weather_07.m4a",
-      "audioSlow": "audio/slow/s_weather_07.m4a"
+      "audioSlow": "audio/slow/s_weather_07.m4a",
+      "audioHalf": "./audio/half/s_weather_07.m4a"
     },
     {
       "id": "s_weather_08",
@@ -1402,10 +1805,17 @@
       "levelId": "level-weather-4",
       "en": "They play soccer every Sunday.",
       "zh": "他們每個星期天都踢足球。",
-      "tokens": ["They", "play", "soccer", "every", "Sunday."],
+      "tokens": [
+        "They",
+        "play",
+        "soccer",
+        "every",
+        "Sunday."
+      ],
       "emoji": "⚽",
       "audioNormal": "audio/normal/s_weather_08.m4a",
-      "audioSlow": "audio/slow/s_weather_08.m4a"
+      "audioSlow": "audio/slow/s_weather_08.m4a",
+      "audioHalf": "./audio/half/s_weather_08.m4a"
     },
     {
       "id": "s_weather_09",
@@ -1413,10 +1823,17 @@
       "levelId": "level-weather-5",
       "en": "I want some orange juice.",
       "zh": "我想要喝一點柳橙汁。",
-      "tokens": ["I", "want", "some", "orange", "juice."],
+      "tokens": [
+        "I",
+        "want",
+        "some",
+        "orange",
+        "juice."
+      ],
       "emoji": "🧃",
       "audioNormal": "audio/normal/s_weather_09.m4a",
-      "audioSlow": "audio/slow/s_weather_09.m4a"
+      "audioSlow": "audio/slow/s_weather_09.m4a",
+      "audioHalf": "./audio/half/s_weather_09.m4a"
     },
     {
       "id": "s_weather_10",
@@ -1424,10 +1841,17 @@
       "levelId": "level-weather-5",
       "en": "This warm bread tastes great!",
       "zh": "這塊熱麵包嚐起來超讚！",
-      "tokens": ["This", "warm", "bread", "tastes", "great!"],
+      "tokens": [
+        "This",
+        "warm",
+        "bread",
+        "tastes",
+        "great!"
+      ],
       "emoji": "🍞",
       "audioNormal": "audio/normal/s_weather_10.m4a",
-      "audioSlow": "audio/slow/s_weather_10.m4a"
+      "audioSlow": "audio/slow/s_weather_10.m4a",
+      "audioHalf": "./audio/half/s_weather_10.m4a"
     }
   ]
 }

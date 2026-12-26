@@ -1,5 +1,5 @@
-// 單字探險島 Service Worker — 100% 離線優先快取引擎
-const CACHE_NAME = 'wia-cache-v1';
+// 單字探險島 Service Worker — 100% 離線優先快取引擎（v2：含 315 支三段速度音檔）
+const CACHE_NAME = 'wia-cache-v2';
 
 const APP_SHELL_URLS = [
   './',
@@ -132,7 +132,7 @@ self.addEventListener('message', (event) => {
           const msg = {
             type: 'SW_CACHE_STATUS',
             ready: keys.length >= APP_SHELL_URLS.length,
-            audioReady: keys.length >= 210,
+            audioReady: keys.length >= 315,
             cachedCount: keys.length,
           };
           if (event.source && typeof event.source.postMessage === 'function') {

@@ -94,15 +94,40 @@ function updateOfflineBadge(status, label) {
   badge.textContent = label;
 }
 
+const SW_CACHE_NAME = 'wia-cache-v2';
+const EXPECTED_AUDIO_COUNT = 315;
+const EXPECTED_TOTAL_CACHE_COUNT = 330;
+
+function normalizeSpeed(speed) {
+  return speed === 'half' || speed === 'slow' ? speed : 'normal';
+}
+
+function getAudioUrlForSpeed(item, speed) {
+  if (!item) return '';
+  const s = normalizeSpeed(speed);
+  if (s === 'half') return item.audioHalf || item.audioSlow || item.audioNormal || '';
+  if (s === 'slow') return item.audioSlow || item.audioNormal || '';
+  return item.audioNormal || '';
+}
+
+function syncAudioSpeedButtonsInDom(speed) {
+  const cur = normalizeSpeed(speed);
+  document.querySelectorAll('.btn-audio[data-speed], .btn-speed-pill[data-speed]').forEach((btn) => {
+    const active = btn.dataset.speed === cur;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
+
 async function checkDirectCacheStatus() {
   if (!('caches' in window)) return;
   try {
-    const cache = await caches.open('wia-cache-v1');
+    const cache = await caches.open(SW_CACHE_NAME);
     const keys = await cache.keys();
-    if (keys.length >= 210) {
+    if (keys.length >= EXPECTED_AUDIO_COUNT) {
       updateOfflineBadge(navigator.onLine ? 'ready' : 'offline', navigator.onLine ? '離線已就緒' : '離線模式');
     } else if (keys.length > 0) {
-      updateOfflineBadge('loading', `離線準備中 (${keys.length}/225)`);
+      updateOfflineBadge('loading', `離線準備中 (${keys.length}/${EXPECTED_TOTAL_CACHE_COUNT})`);
     }
   } catch {
     // 忽略
@@ -145,6 +170,10 @@ async function registerServiceWorker() {
 
   try {
     const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    reg.update().catch(() => {});
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      checkDirectCacheStatus();
+    });
     if (navigator.serviceWorker.controller) {
       navigator.serviceWorker.controller.postMessage({ type: 'CHECK_CACHE_STATUS' });
     } else if (reg.active) {
@@ -360,6 +389,8 @@ function renderParentView() {
         box: rec.box,
         nextReviewLabel: SRS.formatNextReviewLabel(rec, now),
         audioNormal: item.audioNormal,
+        audioSlow: item.audioSlow,
+        audioHalf: item.audioHalf,
       };
     })
     .filter(Boolean);
@@ -486,19 +517,19 @@ function scheduleAutoPlayCurrentQuestion() {
 
   let audioUrl = '';
   let fallbackText = '';
-  const speed = state.settings.defaultSpeed === 'slow' ? 'slow' : 'normal';
+  const speed = normalizeSpeed(state.settings.defaultSpeed);
 
   if (desc.stageType === 'flashcard') {
-    audioUrl = speed === 'slow' ? desc.question.word.audioSlow : desc.question.word.audioNormal;
+    audioUrl = getAudioUrlForSpeed(desc.question.word, speed);
     fallbackText = desc.question.word.word;
   } else if (desc.stageType === 'listening') {
-    audioUrl = desc.question.target.audioNormal;
+    audioUrl = getAudioUrlForSpeed(desc.question.target, speed);
     fallbackText = desc.question.target.word;
   } else if (desc.stageType === 'spelling') {
-    audioUrl = speed === 'slow' ? desc.question.target.audioSlow : desc.question.target.audioNormal;
+    audioUrl = getAudioUrlForSpeed(desc.question.target, speed);
     fallbackText = desc.question.target.word;
   } else if (desc.stageType === 'sentence') {
-    audioUrl = speed === 'slow' ? desc.question.target.audioSlow : desc.question.target.audioNormal;
+    audioUrl = getAudioUrlForSpeed(desc.question.target, speed);
     fallbackText = desc.question.target.en;
   } else {
     return;
@@ -558,21 +589,25 @@ function renderPlayView() {
   // 主題題目區
   const stageBodyEl = $('play-stage-body');
   if (stageBodyEl) {
+    const viewState = {
+      ...(playCtx.qState || {}),
+      activeSpeed: normalizeSpeed(state.settings.defaultSpeed),
+    };
     switch (desc.stageType) {
       case 'flashcard':
-        stageBodyEl.innerHTML = T.renderStageFlashcard(desc.question, playCtx.qState);
+        stageBodyEl.innerHTML = T.renderStageFlashcard(desc.question, viewState);
         break;
       case 'listening':
-        stageBodyEl.innerHTML = T.renderStageListening(desc.question, playCtx.qState);
+        stageBodyEl.innerHTML = T.renderStageListening(desc.question, viewState);
         break;
       case 'matching':
-        stageBodyEl.innerHTML = T.renderStageMatching(desc.question, playCtx.qState);
+        stageBodyEl.innerHTML = T.renderStageMatching(desc.question, viewState);
         break;
       case 'spelling':
-        stageBodyEl.innerHTML = T.renderStageSpelling(desc.question, playCtx.qState);
+        stageBodyEl.innerHTML = T.renderStageSpelling(desc.question, viewState);
         break;
       case 'sentence':
-        stageBodyEl.innerHTML = T.renderStageSentence(desc.question, playCtx.qState);
+        stageBodyEl.innerHTML = T.renderStageSentence(desc.question, viewState);
         break;
       default:
         stageBodyEl.innerHTML = '';
@@ -856,9 +891,10 @@ function handleChooseListening(wordId) {
     AudioEngine.playSfx('wrong');
     setPlayFeedback('再仔細聽一次發音，換一張圖卡試試看喔！', 'hint');
     renderPlayView();
+    const retrySpeed = normalizeSpeed(state.settings.defaultSpeed);
     AudioEngine.playAudio({
-      url: target.audioNormal,
-      speed: 'normal',
+      url: getAudioUrlForSpeed(target, retrySpeed),
+      speed: retrySpeed,
       fallbackText: target.word,
     });
   }
@@ -876,13 +912,14 @@ function handleFlipCard(cardId) {
   if (!card) return;
   if (qState.flippedIds.includes(cardId) || qState.matchedPairIds.includes(card.pairId)) return;
 
-  // 每次翻牌自動播放該單字常速發音
+  // 每次翻牌依使用者選定的語速自動播放該單字發音
   const wordItem = curriculumIndex.wordsById.get(card.pairId);
   AudioEngine.playSfx('flip');
   if (wordItem) {
+    const flipSpeed = normalizeSpeed(state.settings.defaultSpeed);
     AudioEngine.playAudio({
-      url: wordItem.audioNormal,
-      speed: 'normal',
+      url: getAudioUrlForSpeed(wordItem, flipSpeed),
+      speed: flipSpeed,
       fallbackText: wordItem.word,
     });
   }
@@ -993,9 +1030,10 @@ function handleSpellingCheck() {
     persistResumeSession(true);
     renderPlayView();
     setTimeout(() => {
+      const sp = normalizeSpeed(state.settings.defaultSpeed);
       AudioEngine.playAudio({
-        url: target.audioNormal,
-        speed: 'normal',
+        url: getAudioUrlForSpeed(target, sp),
+        speed: sp,
         fallbackText: target.word,
       });
     }, 240);
@@ -1052,9 +1090,10 @@ function handleSentenceCheck() {
     persistResumeSession(true);
     renderPlayView();
     setTimeout(() => {
+      const sp = normalizeSpeed(state.settings.defaultSpeed);
       AudioEngine.playAudio({
-        url: target.audioNormal,
-        speed: 'normal',
+        url: getAudioUrlForSpeed(target, sp),
+        speed: sp,
         fallbackText: target.en,
       });
     }, 280);
@@ -1063,9 +1102,10 @@ function handleSentenceCheck() {
     AudioEngine.playSfx('wrong');
     setPlayFeedback('車廂順序差一點點喔！再聽一次例句，點車廂調整看看吧！', 'hint');
     renderPlayView();
+    const sp = normalizeSpeed(state.settings.defaultSpeed);
     AudioEngine.playAudio({
-      url: target.audioNormal,
-      speed: 'normal',
+      url: getAudioUrlForSpeed(target, sp),
+      speed: sp,
       fallbackText: target.en,
     });
     if (shakeResetTimer) clearTimeout(shakeResetTimer);
@@ -1368,9 +1408,25 @@ function handleGlobalClick(event) {
 
     case 'play-audio': {
       const url = target.dataset.audioUrl || '';
-      const speed = target.dataset.speed === 'slow' ? 'slow' : 'normal';
+      const speed = normalizeSpeed(target.dataset.speed);
       const fallbackText = target.dataset.fallbackText || '';
+      if (state.settings.defaultSpeed !== speed) {
+        state.settings.defaultSpeed = speed;
+        Storage.saveState(state);
+      }
+      syncAudioSpeedButtonsInDom(speed);
       AudioEngine.playAudio({ url, speed, fallbackText });
+      break;
+    }
+
+    case 'set-speed': {
+      const speed = normalizeSpeed(target.dataset.speed);
+      state.settings.defaultSpeed = speed;
+      Storage.saveState(state);
+      syncAudioSpeedButtonsInDom(speed);
+      AudioEngine.playSfx('tap');
+      const speedNames = { normal: '1.0x 常速', slow: '0.75x 慢速', half: '0.5x 超慢速' };
+      showToast(`已切換發音速度：${speedNames[speed]}`, 'info');
       break;
     }
 

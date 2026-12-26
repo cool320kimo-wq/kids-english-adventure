@@ -27,33 +27,58 @@ function renderStarsInline(earned, total = 3) {
   return `<span class="stars-row" aria-label="獲得 ${safeEarned} 顆星，滿分 ${total} 顆星">${html}</span>`;
 }
 
-function renderAudioButtons(audioNormal, audioSlow, fallbackText, labelNormal = "聽發音", labelSlow = "0.75x 慢速") {
+function renderAudioButtons(
+  audioNormal,
+  audioSlow,
+  audioHalf,
+  fallbackText,
+  labelNormal = "1.0x 聽發音",
+  labelSlow = "0.75x 慢速",
+  labelHalf = "0.5x 超慢速",
+  activeSpeed = "normal"
+) {
   const normalUrl = escapeHtml(audioNormal || "");
   const slowUrl = escapeHtml(audioSlow || "");
+  const halfUrl = escapeHtml(audioHalf || "");
   const fallback = escapeHtml(fallbackText || "");
+  const cur = activeSpeed === "half" || activeSpeed === "slow" ? activeSpeed : "normal";
   return `
-    <div class="audio-btn-group">
+    <div class="audio-btn-group" role="group" aria-label="發音速度選擇">
       <button
         type="button"
-        class="btn btn-audio btn-audio--normal"
+        class="btn btn-audio btn-audio--normal ${cur === "normal" ? "is-active" : ""}"
         data-action="play-audio"
         data-audio-url="${normalUrl}"
         data-speed="normal"
         data-fallback-text="${fallback}"
+        aria-pressed="${cur === "normal" ? "true" : "false"}"
       >
         <span class="btn-icon" aria-hidden="true">🔊</span>
         <span>${escapeHtml(labelNormal)}</span>
       </button>
       <button
         type="button"
-        class="btn btn-audio btn-audio--slow"
+        class="btn btn-audio btn-audio--slow ${cur === "slow" ? "is-active" : ""}"
         data-action="play-audio"
         data-audio-url="${slowUrl}"
         data-speed="slow"
         data-fallback-text="${fallback}"
+        aria-pressed="${cur === "slow" ? "true" : "false"}"
       >
         <span class="btn-icon" aria-hidden="true">🐢</span>
         <span>${escapeHtml(labelSlow)}</span>
+      </button>
+      <button
+        type="button"
+        class="btn btn-audio btn-audio--half ${cur === "half" ? "is-active" : ""}"
+        data-action="play-audio"
+        data-audio-url="${halfUrl}"
+        data-speed="half"
+        data-fallback-text="${fallback}"
+        aria-pressed="${cur === "half" ? "true" : "false"}"
+      >
+        <span class="btn-icon" aria-hidden="true">🐌</span>
+        <span>${escapeHtml(labelHalf)}</span>
       </button>
     </div>
   `;
@@ -472,8 +497,8 @@ export function renderStageFlashcard(question, state = {}) {
 
         <div class="flashcard-controls">
           <div class="control-panel">
-            <div class="control-panel__label">第一步：聽聽看怎麼念</div>
-            ${renderAudioButtons(word.audioNormal, word.audioSlow, word.word, "常速發音", "0.75x 慢速")}
+            <div class="control-panel__label">第一步：聽聽看怎麼念（可切三段語速）</div>
+            ${renderAudioButtons(word.audioNormal, word.audioSlow, word.audioHalf, word.word, "1.0x 常速", "0.75x 慢速", "0.5x 超慢速", state.activeSpeed)}
           </div>
 
           <div class="control-panel control-panel--record">
@@ -572,7 +597,7 @@ export function renderStageListening(question, state = {}) {
 
       <div class="listening-prompt">
         <h2 class="stage-instruction">仔細聽英文發音，選出正確的圖卡！</h2>
-        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.word, "再聽一次", "0.75x 慢速")}
+        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.audioHalf, target.word, "1.0x 再聽一次", "0.75x 慢速", "0.5x 超慢速", state.activeSpeed)}
       </div>
 
       <div class="listening-grid" role="group" aria-label="圖卡選項">
@@ -649,10 +674,16 @@ export function renderStageMatching(question, state = {}) {
     `;
   }).join("");
 
+  const activeSpeed = state.activeSpeed === "half" || state.activeSpeed === "slow" ? state.activeSpeed : "normal";
   return `
     <div class="stage-card stage-card--matching">
       <div class="stage-badge-row">
         <span class="stage-tag">🃏 翻牌配對</span>
+        <div class="speed-pill-group" role="group" aria-label="翻牌發音速度">
+          <button type="button" class="btn-speed-pill ${activeSpeed === "normal" ? "is-active" : ""}" data-action="set-speed" data-speed="normal" aria-pressed="${activeSpeed === "normal" ? "true" : "false"}">🔊 1.0x</button>
+          <button type="button" class="btn-speed-pill ${activeSpeed === "slow" ? "is-active" : ""}" data-action="set-speed" data-speed="slow" aria-pressed="${activeSpeed === "slow" ? "true" : "false"}">🐢 0.75x</button>
+          <button type="button" class="btn-speed-pill ${activeSpeed === "half" ? "is-active" : ""}" data-action="set-speed" data-speed="half" aria-pressed="${activeSpeed === "half" ? "true" : "false"}">🐌 0.5x</button>
+        </div>
         <span class="stage-count">已配對 ${matchedCount} / ${totalPairs} 組</span>
       </div>
 
@@ -746,7 +777,7 @@ export function renderStageSpelling(question, state = {}) {
               : `<div class="spelling-clue__hint">點擊下方字母積木，拼出正確單字！</div>`}
           </div>
         </div>
-        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.word, "聽發音", "0.75x 慢速")}
+        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.audioHalf, target.word, "1.0x 聽發音", "0.75x 慢速", "0.5x 超慢速", state.activeSpeed)}
       </div>
 
       <div class="phonics-legend" aria-label="母音與子音顏色說明">
@@ -874,7 +905,7 @@ export function renderStageSentence(question, state = {}) {
             <div class="sentence-clue__zh">${escapeHtml(target.zh || "")}</div>
           </div>
         </div>
-        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.en, "整句朗讀", "0.75x 慢速")}
+        ${renderAudioButtons(target.audioNormal, target.audioSlow, target.audioHalf, target.en, "1.0x 整句", "0.75x 慢速", "0.5x 超慢速", state.activeSpeed)}
       </div>
 
       <div class="train-scene ${solved ? "is-departing" : ""} ${shakeError ? "is-shake" : ""}">
@@ -1093,15 +1124,35 @@ export function renderParentView(stats = {}, wrongItems = [], settings = {}) {
               <span class="wrong-badge wrong-badge--count">錯 ${Number(item.wrongCount) || 0} 次</span>
               <span class="wrong-badge wrong-badge--box">Box ${boxNum}</span>
               <span class="wrong-badge wrong-badge--due">${escapeHtml(item.nextReviewLabel || "待複習")}</span>
-              <button
-                type="button"
-                class="btn btn-mini-audio"
-                data-action="play-audio"
-                data-audio-url="${escapeHtml(item.audioNormal || "")}"
-                data-speed="normal"
-                data-fallback-text="${escapeHtml(item.text || "")}"
-                aria-label="試聽 ${escapeHtml(item.text || "")}"
-              >🔊 試聽</button>
+              <div class="wrong-row__audio-group" role="group" aria-label="錯題三段速度試聽">
+                <button
+                  type="button"
+                  class="btn btn-mini-audio"
+                  data-action="play-audio"
+                  data-audio-url="${escapeHtml(item.audioNormal || "")}"
+                  data-speed="normal"
+                  data-fallback-text="${escapeHtml(item.text || "")}"
+                  aria-label="1.0 倍速試聽 ${escapeHtml(item.text || "")}"
+                >🔊 1.0x</button>
+                <button
+                  type="button"
+                  class="btn btn-mini-audio btn-mini-audio--slow"
+                  data-action="play-audio"
+                  data-audio-url="${escapeHtml(item.audioSlow || "")}"
+                  data-speed="slow"
+                  data-fallback-text="${escapeHtml(item.text || "")}"
+                  aria-label="0.75 倍速試聽 ${escapeHtml(item.text || "")}"
+                >🐢 0.75x</button>
+                <button
+                  type="button"
+                  class="btn btn-mini-audio btn-mini-audio--half"
+                  data-action="play-audio"
+                  data-audio-url="${escapeHtml(item.audioHalf || "")}"
+                  data-speed="half"
+                  data-fallback-text="${escapeHtml(item.text || "")}"
+                  aria-label="0.5 倍速試聽 ${escapeHtml(item.text || "")}"
+                >🐌 0.5x</button>
+              </div>
             </div>
           </div>
         `;

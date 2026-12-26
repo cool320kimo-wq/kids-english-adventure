@@ -87,10 +87,11 @@ export function normalizeState(raw, now = new Date()) {
     profile.sessionPlayedSec = 0;
   }
 
+  const validSpeeds = new Set(['normal', 'slow', 'half']);
   const settings = {
     eyeRestMinutes,
     autoPlayAudio: typeof rawSettings.autoPlayAudio === 'boolean' ? rawSettings.autoPlayAudio : true,
-    defaultSpeed: rawSettings.defaultSpeed === 'slow' ? 'slow' : 'normal',
+    defaultSpeed: validSpeeds.has(rawSettings.defaultSpeed) ? rawSettings.defaultSpeed : 'normal',
   };
 
   const levelProgress = {};
