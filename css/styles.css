@@ -94,7 +94,8 @@ body {
 }
 
 button,
-input {
+input,
+select {
   font-family: inherit;
   touch-action: manipulation;
 }
@@ -106,7 +107,8 @@ button {
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible {
   outline: 3px solid var(--blue-500);
   outline-offset: 3px;
 }
@@ -607,12 +609,18 @@ input:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 18px;
   padding: 18px 24px;
   border-radius: var(--radius-lg);
   background: linear-gradient(120deg, #E0F2FE 0%, #FEF9C3 100%);
   border: 2px solid #BAE6FD;
+}
+
+.map-hero__copy {
+  flex: 1 1 320px;
+  min-width: 0;
 }
 
 .map-hero__title {
@@ -630,8 +638,72 @@ input:focus-visible {
   font-weight: 600;
 }
 
+.map-hero__controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+.grade-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.grade-picker--inline {
+  flex-direction: row;
+  align-items: center;
+}
+
+.grade-picker__label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--blue-700);
+  letter-spacing: 0.04em;
+  padding-left: 4px;
+}
+
+.grade-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 50px;
+  max-width: 100%;
+  padding: 10px 44px 10px 16px;
+  border-radius: 16px;
+  border: 2.5px solid #60A5FA;
+  background-color: #FFFFFF;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%231D4ED8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px 18px;
+  color: #0F172A;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+  box-shadow: 0 4px 0 #93C5FD;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.grade-select:hover {
+  border-color: var(--blue-600);
+  background-color: #F8FAFC;
+}
+
+.grade-select:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #93C5FD;
+}
+
+.grade-select--parent {
+  min-height: 52px;
+}
+
 .map-hero__badge {
-  font-size: 44px;
+  font-size: 40px;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -2520,16 +2592,43 @@ input:focus-visible {
   box-shadow: var(--shadow-card);
 }
 
+.parent-header__top-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .parent-header__eyebrow {
   font-size: 14px;
   font-weight: 800;
   color: var(--blue-700);
 }
 
+.parent-grade-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  border: 1.5px solid #93C5FD;
+  color: var(--blue-700);
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .parent-header__title {
-  margin: 2px 0 0;
+  margin: 4px 0 0;
   font-size: 26px;
   font-weight: 900;
+}
+
+.parent-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .parent-section {
@@ -2871,6 +2970,10 @@ input:focus-visible {
   .flashcard-grid {
     grid-template-columns: 1fr;
   }
+
+  .map-hero__badge {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
@@ -2881,6 +2984,24 @@ input:focus-visible {
 
   #app-main {
     padding: 14px 14px 28px;
+  }
+
+  .map-hero {
+    padding: 16px;
+  }
+
+  .map-hero__controls,
+  .grade-picker,
+  .grade-select {
+    width: 100%;
+  }
+
+  .parent-header__actions {
+    width: 100%;
+  }
+
+  .parent-header__actions .grade-picker--inline {
+    flex: 1 1 220px;
   }
 
   .island-grid {

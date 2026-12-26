@@ -94,9 +94,88 @@ function updateOfflineBadge(status, label) {
   badge.textContent = label;
 }
 
-const SW_CACHE_NAME = 'wia-cache-v2';
-const EXPECTED_AUDIO_COUNT = 315;
-const EXPECTED_TOTAL_CACHE_COUNT = 330;
+const SW_CACHE_NAME = 'wia-cache-v3';
+const EXPECTED_AUDIO_COUNT = 549;
+const EXPECTED_TOTAL_CACHE_COUNT = 564;
+
+function getActiveGradeId() {
+  return Storage.getActiveGradeId(state);
+}
+
+function getActiveGradeBucket() {
+  return Storage.getGradeBucket(state, getActiveGradeId());
+}
+
+function getGradeMeta(gradeId = getActiveGradeId()) {
+  const gid = Storage.normalizeGradeId(gradeId);
+  return (
+    curriculumIndex?.gradesById?.get(gid) ||
+    (gid === '1'
+      ? {
+          id: '1',
+          grade: 1,
+          label: '國小一年級（入門）',
+          shortLabel: '一年級',
+          badge: '🌱',
+          subtitle: '基礎問候、顏色數字、可愛動物，輕鬆開口學英文！',
+        }
+      : {
+          id: '4',
+          grade: 4,
+          label: '國小四年級（康軒主題）',
+          shortLabel: '四年級',
+          badge: '🚀',
+          subtitle: '校園作息、居家城鎮、四季天氣，挑戰拼字與句型火車！',
+        })
+  );
+}
+
+function syncGradeSelectors(gradeId = getActiveGradeId()) {
+  const gid = Storage.normalizeGradeId(gradeId);
+  const mapSelect = $('select-grade');
+  if (mapSelect && mapSelect.value !== gid) {
+    mapSelect.value = gid;
+  }
+  const parentSelect = $('parent-select-grade');
+  if (parentSelect && parentSelect.value !== gid) {
+    parentSelect.value = gid;
+  }
+}
+
+function switchGrade(targetGradeId) {
+  if (!state) return;
+  const prevGrade = getActiveGradeId();
+  const nextGrade = Storage.normalizeGradeId(targetGradeId);
+
+  if (prevGrade === nextGrade) {
+    syncGradeSelectors(nextGrade);
+    return;
+  }
+
+  AudioEngine.stopAudio();
+  AudioEngine.clearRecording();
+  clearPlayTimers();
+
+  // 若正在遊玩中，先把進度安全存進原年級斷點
+  if (activeView === 'play' && playCtx && !playCtx.completed) {
+    persistResumeSession(true);
+    playCtx = null;
+  }
+
+  Storage.setActiveGrade(state, nextGrade);
+  currentIslandId = null;
+  Storage.saveState(state);
+  syncGradeSelectors(nextGrade);
+
+  const meta = getGradeMeta(nextGrade);
+  if (activeView === 'parent') {
+    renderParentView();
+  } else {
+    closeAllModals();
+    renderMapView();
+  }
+  showToast(`已切換至：${meta.badge} ${meta.label}`, 'info');
+}
 
 function normalizeSpeed(speed) {
   return speed === 'half' || speed === 'slow' ? speed : 'normal';
@@ -190,10 +269,11 @@ async function registerServiceWorker() {
 // ============================================================
 
 function renderHeaderStats() {
+  const bucket = getActiveGradeBucket();
   const starsEl = $('stat-stars');
   const streakEl = $('stat-streak');
   const timerEl = $('stat-timer');
-  if (starsEl) starsEl.textContent = String(state.profile.totalStars);
+  if (starsEl) starsEl.textContent = String(bucket.totalStars || 0);
   if (streakEl) streakEl.textContent = String(state.profile.streakDays);
   if (timerEl) timerEl.textContent = formatMMSS(state.profile.sessionPlayedSec);
 }
@@ -237,7 +317,10 @@ function buildResumeBannerMeta(session) {
 
   const island = curriculumIndex.islandsById.get(session.islandId);
   const level = curriculumIndex.levelsById.get(session.levelId);
-  const stageCounts = [5, 5, 1, 5, 2];
+  const wordCount = Array.isArray(level?.wordIds) ? level.wordIds.length : 5;
+  const sentenceCount = Array.isArray(level?.sentenceIds) ? level.sentenceIds.length : 2;
+  const stageCounts = [wordCount, wordCount, 1, wordCount, sentenceCount];
+  const totalSteps = stageCounts.reduce((sum, n) => sum + n, 0);
   let stepIndex = 0;
   for (let s = 0; s < session.stageIndex && s < stageCounts.length; s += 1) {
     stepIndex += stageCounts[s];
@@ -248,17 +331,19 @@ function buildResumeBannerMeta(session) {
     islandName: island ? island.name : '單字探險島',
     levelTitle: level ? `第 ${level.order} 關・${level.title}` : '探險關卡',
     stageLabel: Games.STAGE_LABELS[session.stageIndex] || '探險中',
-    progressText: `第 ${Math.min(18, stepIndex + 1)} / 18 步`,
+    progressText: `第 ${Math.min(totalSteps, stepIndex + 1)} / ${totalSteps} 步`,
   };
 }
 
-function buildWarmupBannerItems() {
-  const due = SRS.getDueWarmupItems(state.srs, Date.now(), 5);
+function buildWarmupBannerItems(gradeId = getActiveGradeId()) {
+  const gid = Storage.normalizeGradeId(gradeId);
+  const bucket = Storage.getGradeBucket(state, gid);
+  const due = SRS.getDueWarmupItems(bucket.srs, Date.now(), 5);
   const items = [];
   for (const rec of due) {
     if (rec.itemType === 'sentence') {
       const sentence = curriculumIndex.sentencesById.get(rec.itemId);
-      if (!sentence) continue;
+      if (!sentence || Games.normalizeGradeKey(sentence.grade ?? '4') !== gid) continue;
       items.push({
         itemId: rec.itemId,
         itemType: 'sentence',
@@ -268,7 +353,7 @@ function buildWarmupBannerItems() {
       });
     } else {
       const word = curriculumIndex.wordsById.get(rec.itemId);
-      if (!word) continue;
+      if (!word || Games.normalizeGradeKey(word.grade ?? '4') !== gid) continue;
       items.push({
         itemId: rec.itemId,
         itemType: 'word',
@@ -282,16 +367,30 @@ function buildWarmupBannerItems() {
 }
 
 function renderMapView() {
-  renderHeaderStats();
+  const gradeId = getActiveGradeId();
+  const bucket = Storage.getGradeBucket(state, gradeId);
+  const gradeMeta = getGradeMeta(gradeId);
 
-  // 斷點續玩橫幅
+  renderHeaderStats();
+  syncGradeSelectors(gradeId);
+
+  const heroSubtitleEl = $('map-hero-subtitle');
+  if (heroSubtitleEl && gradeMeta?.subtitle) {
+    heroSubtitleEl.textContent = `${gradeMeta.badge} ${gradeMeta.label}：${gradeMeta.subtitle}`;
+  }
+
+  // 斷點續玩橫幅（嚴格限定目前年級）
   const resumeEl = $('resume-banner');
   if (resumeEl) {
-    const session = state.resumeSession;
+    const session = bucket.resumeSession;
+    const resumeLevel = session?.levelId ? curriculumIndex.levelsById.get(session.levelId) : null;
+    const levelMatchesGrade = Boolean(
+      resumeLevel && Games.normalizeGradeKey(resumeLevel.grade ?? '4') === gradeId
+    );
     const isValidResume =
       session &&
       session.active &&
-      ((session.mode === 'level' && curriculumIndex.levelsById.has(session.levelId)) ||
+      ((session.mode === 'level' && levelMatchesGrade) ||
         (session.mode === 'warmup' && Array.isArray(session.warmupQueue) && session.warmupQueue.length > 0));
 
     if (isValidResume) {
@@ -303,10 +402,10 @@ function renderMapView() {
     }
   }
 
-  // 今日錯題暖身橫幅
+  // 今日錯題暖身橫幅（嚴格限定目前年級）
   const warmupEl = $('warmup-banner');
   if (warmupEl) {
-    const dueItems = buildWarmupBannerItems();
+    const dueItems = buildWarmupBannerItems(gradeId);
     if (dueItems.length > 0) {
       warmupEl.innerHTML = T.renderWarmupBanner(dueItems);
       warmupEl.hidden = false;
@@ -316,11 +415,12 @@ function renderMapView() {
     }
   }
 
-  // 三座主題島卡片
+  // 選定年級的 3 座主題島卡片
   const gridEl = $('island-grid');
   if (gridEl) {
-    const summaries = Games.computeIslandSummaries(curriculum, state.levelProgress);
-    gridEl.innerHTML = T.renderIslandGrid(curriculum.islands, summaries);
+    const gradeIslands = curriculumIndex.islandsByGrade.get(gradeId) || [];
+    const summaries = Games.computeIslandSummaries(gradeIslands, bucket.levelProgress, gradeId);
+    gridEl.innerHTML = T.renderIslandGrid(gradeIslands, summaries);
   }
 
   showView('map');
@@ -332,12 +432,21 @@ function renderIslandView(islandId) {
     renderMapView();
     return;
   }
+  const islandGrade = Games.normalizeGradeKey(island.grade ?? '4');
+  if (getActiveGradeId() !== islandGrade) {
+    Storage.setActiveGrade(state, islandGrade);
+    Storage.saveState(state);
+    syncGradeSelectors(islandGrade);
+  }
+
+  const bucket = Storage.getGradeBucket(state, islandGrade);
   currentIslandId = islandId;
   renderHeaderStats();
 
-  const summaries = Games.computeIslandSummaries(curriculum, state.levelProgress);
+  const gradeIslands = curriculumIndex.islandsByGrade.get(islandGrade) || [];
+  const summaries = Games.computeIslandSummaries(gradeIslands, bucket.levelProgress, islandGrade);
   const levels = curriculumIndex.levelsByIsland.get(islandId) || [];
-  const levelProgressMap = Games.computeLevelProgressMap(levels, state.levelProgress);
+  const levelProgressMap = Games.computeLevelProgressMap(levels, bucket.levelProgress);
 
   const headerEl = $('island-detail-header');
   if (headerEl) {
@@ -352,33 +461,21 @@ function renderIslandView(islandId) {
 }
 
 function renderParentView() {
+  const gradeId = getActiveGradeId();
+  const bucket = Storage.getGradeBucket(state, gradeId);
+  const gradeMeta = getGradeMeta(gradeId);
   renderHeaderStats();
 
-  const totalLevels = curriculum.levels.length;
-  const completedLevels = curriculum.levels.filter((lv) => state.levelProgress[lv.id]?.completed).length;
-  const totalItems = curriculum.words.length + curriculum.sentences.length;
-  const masteredItems = Object.values(state.srs).filter(
-    (rec) => rec && rec.correctCount > 0 && !rec.needsWarmup
-  ).length;
-
-  const stats = {
-    completedLevels,
-    totalLevels,
-    totalStars: state.profile.totalStars,
-    masteredItems,
-    totalItems,
-    todayMinutes: Math.floor((state.profile.todayPlayedSec || 0) / 60),
-    streakDays: state.profile.streakDays,
-  };
+  const stats = Games.computeParentStats(curriculumIndex, bucket, state.profile, gradeId);
 
   const now = Date.now();
-  const wrongItems = SRS.getWrongItemsRanked(state.srs)
+  const wrongItems = SRS.getWrongItemsRanked(bucket.srs)
     .map((rec) => {
       const item =
         rec.itemType === 'sentence'
           ? curriculumIndex.sentencesById.get(rec.itemId)
           : curriculumIndex.wordsById.get(rec.itemId);
-      if (!item) return null;
+      if (!item || Games.normalizeGradeKey(item.grade ?? '4') !== gradeId) return null;
       return {
         itemId: rec.itemId,
         itemType: rec.itemType,
@@ -397,11 +494,18 @@ function renderParentView() {
 
   const container = $('parent-content');
   if (container) {
-    container.innerHTML = T.renderParentView(stats, wrongItems, {
-      eyeRestMinutes: state.settings.eyeRestMinutes,
-    });
+    container.innerHTML = T.renderParentView(
+      stats,
+      wrongItems,
+      {
+        eyeRestMinutes: state.settings.eyeRestMinutes,
+        selectedGrade: gradeId,
+      },
+      gradeMeta
+    );
   }
 
+  syncGradeSelectors(gradeId);
   showView('parent');
 }
 
@@ -493,7 +597,8 @@ function persistResumeSession(useNextIfSolved = false) {
     }
   }
 
-  state.resumeSession = {
+  const bucket = Storage.getGradeBucket(state, playCtx.gradeId);
+  bucket.resumeSession = {
     active: true,
     mode: playCtx.mode,
     islandId: playCtx.islandId,
@@ -625,6 +730,14 @@ function startLevel(levelId, resumeData = null) {
     return;
   }
 
+  const levelGrade = Games.normalizeGradeKey(
+    level.grade ?? curriculumIndex.islandsById.get(level.islandId)?.grade ?? getActiveGradeId()
+  );
+  if (getActiveGradeId() !== levelGrade) {
+    Storage.setActiveGrade(state, levelGrade);
+    syncGradeSelectors(levelGrade);
+  }
+
   closeAllModals();
   currentIslandId = level.islandId;
   Storage.touchDailyActivity(state);
@@ -640,6 +753,7 @@ function startLevel(levelId, resumeData = null) {
 
   playCtx = {
     mode: 'level',
+    gradeId: levelGrade,
     islandId: level.islandId,
     levelId: level.id,
     title: `第 ${level.order} 關・${level.title}`,
@@ -660,12 +774,14 @@ function startLevel(levelId, resumeData = null) {
 }
 
 function startWarmup(resumeData = null) {
+  const gradeId = getActiveGradeId();
+  const bucket = Storage.getGradeBucket(state, gradeId);
   let warmupQueue;
   if (resumeData && Array.isArray(resumeData.warmupQueue) && resumeData.warmupQueue.length > 0) {
     warmupQueue = resumeData.warmupQueue;
   } else {
-    const dueRecords = SRS.getDueWarmupItems(state.srs, Date.now(), 5);
-    warmupQueue = Games.buildWarmupQueue(dueRecords, curriculumIndex);
+    const dueRecords = SRS.getDueWarmupItems(bucket.srs, Date.now(), 5);
+    warmupQueue = Games.buildWarmupQueue(dueRecords, curriculumIndex, gradeId);
   }
 
   if (!warmupQueue || warmupQueue.length === 0) {
@@ -691,6 +807,7 @@ function startWarmup(resumeData = null) {
 
   playCtx = {
     mode: 'warmup',
+    gradeId,
     islandId: null,
     levelId: null,
     title: '今日錯題暖身',
@@ -734,6 +851,8 @@ function finishPlaySession() {
   AudioEngine.clearRecording();
   clearPlayTimers();
 
+  const playGradeId = Storage.normalizeGradeId(playCtx.gradeId ?? getActiveGradeId());
+  const bucket = Storage.getGradeBucket(state, playGradeId);
   const { accuracy, stars } = Games.calculateStars(playCtx.totalCorrect, playCtx.totalGraded);
   let earnedStars = 0;
   let badgeUnlocked = null;
@@ -741,10 +860,11 @@ function finishPlaySession() {
 
   if (playCtx.mode === 'level') {
     const island = curriculumIndex.islandsById.get(playCtx.islandId);
-    const summariesBefore = Games.computeIslandSummaries(curriculum, state.levelProgress);
+    const gradeIslands = curriculumIndex.islandsByGrade.get(playGradeId) || [];
+    const summariesBefore = Games.computeIslandSummaries(gradeIslands, bucket.levelProgress, playGradeId);
     const hadBadgeBefore = Boolean(island && summariesBefore[island.id]?.badgeUnlocked);
 
-    const prev = state.levelProgress[playCtx.levelId] || {
+    const prev = bucket.levelProgress[playCtx.levelId] || {
       completed: false,
       bestStars: 0,
       bestAccuracy: 0,
@@ -754,9 +874,9 @@ function finishPlaySession() {
 
     const starGain = Math.max(0, stars - prev.bestStars);
     earnedStars = starGain;
-    state.profile.totalStars += starGain;
+    bucket.totalStars += starGain;
 
-    state.levelProgress[playCtx.levelId] = {
+    bucket.levelProgress[playCtx.levelId] = {
       completed: true,
       bestStars: Math.max(prev.bestStars, stars),
       bestAccuracy: Math.max(prev.bestAccuracy, accuracy),
@@ -764,7 +884,7 @@ function finishPlaySession() {
       lastPlayedAt: Date.now(),
     };
 
-    const summariesAfter = Games.computeIslandSummaries(curriculum, state.levelProgress);
+    const summariesAfter = Games.computeIslandSummaries(gradeIslands, bucket.levelProgress, playGradeId);
     if (island && !hadBadgeBefore && summariesAfter[island.id]?.badgeUnlocked) {
       badgeUnlocked = {
         name: island.badgeName,
@@ -776,11 +896,11 @@ function finishPlaySession() {
   } else {
     // 暖身模式：固定給予星等獎勵鼓勵複習
     earnedStars = stars;
-    state.profile.totalStars += earnedStars;
-    state.profile.completedWarmups += 1;
+    bucket.totalStars += earnedStars;
+    bucket.completedWarmups += 1;
   }
 
-  state.resumeSession = null;
+  bucket.resumeSession = null;
   Storage.touchDailyActivity(state);
   Storage.saveState(state);
   renderHeaderStats();
@@ -861,9 +981,10 @@ function handleChooseListening(wordId) {
   const isCorrect = wordId === target.id;
 
   if (!playCtx.qState.firstAttemptRecorded) {
+    const bucket = Storage.getGradeBucket(state, playCtx.gradeId);
     playCtx.qState.firstAttemptRecorded = true;
     playCtx.totalGraded += 1;
-    SRS.recordAnswer(state.srs, {
+    SRS.recordAnswer(bucket.srs, {
       itemId: target.id,
       itemType: 'word',
       isCorrect,
@@ -957,13 +1078,14 @@ function handleFlipCard(cardId) {
     qState.mismatchCount += 1;
 
     // 單一單字在翻牌錯 ≥2 次記錄該字 SRS 答錯
+    const bucket = Storage.getGradeBucket(state, playCtx.gradeId);
     const involvedWordIds = [firstCard?.pairId, secondCard?.pairId].filter(Boolean);
     let srsChanged = false;
     for (const wid of involvedWordIds) {
       qState.wrongByWord[wid] = (qState.wrongByWord[wid] || 0) + 1;
       if (qState.wrongByWord[wid] >= 2 && !qState.markedWrongWords[wid]) {
         qState.markedWrongWords[wid] = true;
-        SRS.recordAnswer(state.srs, {
+        SRS.recordAnswer(bucket.srs, {
           itemId: wid,
           itemType: 'word',
           isCorrect: false,
@@ -1007,9 +1129,10 @@ function handleSpellingCheck() {
   const isCorrect = Games.checkSpellingAnswer(desc.question, playCtx.qState);
 
   if (!playCtx.qState.firstAttemptRecorded) {
+    const bucket = Storage.getGradeBucket(state, playCtx.gradeId);
     playCtx.qState.firstAttemptRecorded = true;
     playCtx.totalGraded += 1;
-    SRS.recordAnswer(state.srs, {
+    SRS.recordAnswer(bucket.srs, {
       itemId: target.id,
       itemType: 'word',
       isCorrect,
@@ -1067,9 +1190,10 @@ function handleSentenceCheck() {
   const isCorrect = Games.checkSentenceAnswer(desc.question, playCtx.qState);
 
   if (!playCtx.qState.firstAttemptRecorded) {
+    const bucket = Storage.getGradeBucket(state, playCtx.gradeId);
     playCtx.qState.firstAttemptRecorded = true;
     playCtx.totalGraded += 1;
-    SRS.recordAnswer(state.srs, {
+    SRS.recordAnswer(bucket.srs, {
       itemId: target.id,
       itemType: 'sentence',
       isCorrect,
@@ -1266,13 +1390,29 @@ async function handleConfirmOk() {
   const action = pendingConfirmAction;
   pendingConfirmAction = null;
 
-  if (action === 'reset-all-data') {
+  if (action === 'reset-grade-data') {
+    const gradeId = getActiveGradeId();
+    const meta = getGradeMeta(gradeId);
+    Storage.resetGradeProgress(state, gradeId);
+    await Storage.saveState(state);
+    if (playCtx && playCtx.gradeId === gradeId) {
+      playCtx = null;
+    }
+    renderHeaderStats();
+    showToast(`已清除「${meta.shortLabel}」學習進度與錯題，其他年級不受影響！`, 'info');
+    if (activeView === 'parent') {
+      renderParentView();
+    } else {
+      renderMapView();
+    }
+  } else if (action === 'reset-all-data') {
     state = await Storage.resetState();
     Storage.touchDailyActivity(state);
     await Storage.saveState(state);
     playCtx = null;
+    syncGradeSelectors(getActiveGradeId());
     renderHeaderStats();
-    showToast('已清除全部學習紀錄，準備重新啟航！', 'info');
+    showToast('已清除全部年級學習紀錄，準備重新啟航！', 'info');
     if (activeView === 'parent') {
       renderParentView();
     } else {
@@ -1295,9 +1435,15 @@ async function handleImportJsonFile(event) {
     }
     state = result.state;
     playCtx = null;
+    syncGradeSelectors(getActiveGradeId());
     renderHeaderStats();
     renderParentView();
-    showToast('備份還原成功！所有星等與錯題紀錄已恢復。', 'success');
+    showToast(
+      result.sourceVersion === 1
+        ? '舊版 v1 備份已自動遷移至四年級並還原成功！'
+        : '備份還原成功！所有年級星等與錯題紀錄已恢復。',
+      'success'
+    );
   } catch {
     showToast('讀取備份檔案失敗，請確認檔案未毀損。', 'error');
   } finally {
@@ -1364,21 +1510,31 @@ function handleGlobalClick(event) {
     }
 
     case 'resume-session': {
-      if (!state.resumeSession || !state.resumeSession.active) return;
+      const bucket = getActiveGradeBucket();
+      if (!bucket.resumeSession || !bucket.resumeSession.active) return;
       AudioEngine.playSfx('tap');
-      if (state.resumeSession.mode === 'warmup') {
-        startWarmup(state.resumeSession);
-      } else if (state.resumeSession.levelId) {
-        startLevel(state.resumeSession.levelId, state.resumeSession);
+      if (bucket.resumeSession.mode === 'warmup') {
+        startWarmup(bucket.resumeSession);
+      } else if (bucket.resumeSession.levelId) {
+        startLevel(bucket.resumeSession.levelId, bucket.resumeSession);
       }
       break;
     }
 
     case 'discard-session': {
-      state.resumeSession = null;
+      const bucket = getActiveGradeBucket();
+      bucket.resumeSession = null;
       Storage.saveState(state);
       renderMapView();
       showToast('已清除上次斷點，可以自由選擇關卡喔！', 'info');
+      break;
+    }
+
+    case 'select-grade': {
+      if (target.dataset.grade) {
+        AudioEngine.playSfx('tap');
+        switchGrade(target.dataset.grade);
+      }
       break;
     }
 
@@ -1609,10 +1765,20 @@ function handleGlobalClick(event) {
       break;
     }
 
+    case 'reset-grade-data': {
+      const meta = getGradeMeta(getActiveGradeId());
+      openConfirmModal(
+        `確定要清除「${meta.shortLabel}」進度嗎？`,
+        `這只會清除「${meta.label}」的星星、通關紀錄、斷點與錯題本，另一個年級的進度與連續天數將完整保留。`,
+        'reset-grade-data'
+      );
+      break;
+    }
+
     case 'reset-all-data': {
       openConfirmModal(
-        '確定要清除全部學習進度嗎？',
-        '這會清除所有星星、通關紀錄、錯題本與連續天數，建議先匯出 JSON 備份喔！',
+        '確定要清除全部年級學習進度嗎？',
+        '這會清除一年級與四年級的所有星星、通關紀錄、錯題本與連續天數，建議先匯出 JSON 備份喔！',
         'reset-all-data'
       );
       break;
@@ -1635,6 +1801,14 @@ function handleGlobalClick(event) {
   }
 }
 
+function handleGlobalChange(event) {
+  const selectEl = event.target?.closest?.('select[data-action="change-grade"]');
+  if (!selectEl) return;
+  AudioEngine.unlockAudio();
+  AudioEngine.playSfx('tap');
+  switchGrade(selectEl.value);
+}
+
 // ============================================================
 // 測試除錯介面（window.__WIA_DEBUG__，依 spec.md §3.3）
 // ============================================================
@@ -1644,18 +1818,27 @@ function exposeDebugInterface() {
     getState() {
       return state ? JSON.parse(JSON.stringify(state)) : null;
     },
+    setGrade(gradeId) {
+      if (!state) return null;
+      switchGrade(gradeId);
+      return getActiveGradeId();
+    },
     fastForwardDays(days) {
       if (!state) return 0;
       const numDays = Number(days);
       if (!Number.isFinite(numDays)) return 0;
-      SRS.shiftAllTimestamps(state.srs, numDays * SRS.DAY_MS);
+      const deltaMs = numDays * SRS.DAY_MS;
+      for (const gid of Storage.SUPPORTED_GRADES) {
+        const bucket = Storage.getGradeBucket(state, gid);
+        SRS.shiftAllTimestamps(bucket.srs, deltaMs);
+      }
       Storage.saveState(state);
       if (activeView === 'map') {
         renderMapView();
       } else if (activeView === 'parent') {
         renderParentView();
       }
-      return SRS.getDueWarmupItems(state.srs, Date.now(), 5).length;
+      return SRS.getDueWarmupItems(getActiveGradeBucket().srs, Date.now(), 5).length;
     },
     triggerEyeRestNow() {
       if (!state) return;
@@ -1694,6 +1877,7 @@ async function init() {
   // 事件綁定
   document.addEventListener('pointerdown', () => AudioEngine.unlockAudio(), { once: true });
   document.addEventListener('click', handleGlobalClick);
+  document.addEventListener('change', handleGlobalChange);
 
   const gateForm = $('parent-gate-form');
   if (gateForm) {

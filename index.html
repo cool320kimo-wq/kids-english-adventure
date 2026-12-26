@@ -7,8 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="單字探險島">
   <meta name="theme-color" content="#3B82F6">
-  <meta name="description" content="專為台灣國小四年級打造的離線互動英文單字與句型探險島 PWA">
-  <title>單字探險島 — 四年級英文冒險</title>
+  <meta name="description" content="專為台灣國小一年級與四年級打造的離線互動英文單字與句型探險島 PWA">
+  <title>單字探險島 — 國小一・四年級英文冒險</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
@@ -51,10 +51,24 @@
       <section id="view-map" class="app-view" aria-label="主題探險島地圖">
         <div class="map-hero">
           <div class="map-hero__copy">
-            <h1 class="map-hero__title">歡迎來到單字探險島！</h1>
-            <p class="map-hero__subtitle">選擇一座小島出發闖關，聽聲音、念英文、拼積木、開句型火車收集星星吧！</p>
+            <h1 id="map-hero-title" class="map-hero__title">歡迎來到單字探險島！</h1>
+            <p id="map-hero-subtitle" class="map-hero__subtitle">選擇一座小島出發闖關，聽聲音、念英文、拼積木、開句型火車收集星星吧！</p>
           </div>
-          <div class="map-hero__badge" aria-hidden="true">⛵✨</div>
+          <div class="map-hero__controls">
+            <div class="grade-picker">
+              <label for="select-grade" class="grade-picker__label">學習年級</label>
+              <select
+                id="select-grade"
+                class="grade-select"
+                aria-label="選擇學習年級"
+                data-action="change-grade"
+              >
+                <option value="1">🌱 國小一年級（入門）</option>
+                <option value="4" selected>🚀 國小四年級（康軒主題）</option>
+              </select>
+            </div>
+            <div class="map-hero__badge" aria-hidden="true">⛵✨</div>
+          </div>
         </div>
         <div id="resume-banner" class="banner-slot" hidden></div>
         <div id="warmup-banner" class="banner-slot" hidden></div>

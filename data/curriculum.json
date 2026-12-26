@@ -1,11 +1,30 @@
 {
-  "version": "1.1.0",
+  "version": "2.0.0",
   "grade": 4,
-  "curriculumAlignment": "台灣國小四年級康軒版生活主題對齊（全原創單字選編與例句）",
+  "grades": [
+    {
+      "id": "1",
+      "grade": 1,
+      "label": "國小一年級（入門）",
+      "shortLabel": "一年級",
+      "badge": "🌱",
+      "subtitle": "基礎問候、顏色數字、可愛動物，輕鬆開口學英文！"
+    },
+    {
+      "id": "4",
+      "grade": 4,
+      "label": "國小四年級（康軒主題）",
+      "shortLabel": "四年級",
+      "badge": "🚀",
+      "subtitle": "校園作息、居家城鎮、四季天氣，挑戰拼字與句型火車！"
+    }
+  ],
+  "curriculumAlignment": "台灣國小一年級入門與四年級康軒版生活主題對齊（全原創單字選編與例句）",
   "audioFormat": "m4a",
   "islands": [
     {
       "id": "island-school",
+      "grade": 4,
       "order": 1,
       "name": "活力校園與時間島",
       "subtitle": "科目、作息時間與校園活動",
@@ -24,6 +43,7 @@
     },
     {
       "id": "island-town",
+      "grade": 4,
       "order": 2,
       "name": "歡樂居家與城鎮島",
       "subtitle": "家中房間、社區場所、交通與位置",
@@ -42,6 +62,7 @@
     },
     {
       "id": "island-weather",
+      "grade": 4,
       "order": 3,
       "name": "四季天氣與休閒島",
       "subtitle": "天氣溫度、心情感受、休閒與美食",
@@ -57,11 +78,66 @@
         "level-weather-4",
         "level-weather-5"
       ]
+    },
+    {
+      "id": "island-g1-greet",
+      "grade": 1,
+      "order": 1,
+      "name": "打招呼與字母朋友島",
+      "subtitle": "基礎問候與 ABC 常見入門單字",
+      "emoji": "👋",
+      "themeColor": "#0EA5E9",
+      "accentColor": "#F59E0B",
+      "badgeName": "禮貌小天使徽章",
+      "badgeEmoji": "🌟",
+      "levelIds": [
+        "level-g1-greet-1",
+        "level-g1-greet-2",
+        "level-g1-greet-3",
+        "level-g1-greet-4"
+      ]
+    },
+    {
+      "id": "island-g1-color",
+      "grade": 1,
+      "order": 2,
+      "name": "彩虹顏色與數字島",
+      "subtitle": "數字 1 到 10、繽紛顏色與可愛小物",
+      "emoji": "🌈",
+      "themeColor": "#EC4899",
+      "accentColor": "#8B5CF6",
+      "badgeName": "彩虹數字徽章",
+      "badgeEmoji": "🎨",
+      "levelIds": [
+        "level-g1-color-1",
+        "level-g1-color-2",
+        "level-g1-color-3",
+        "level-g1-color-4"
+      ]
+    },
+    {
+      "id": "island-g1-animal",
+      "grade": 1,
+      "order": 3,
+      "name": "可愛動物與家庭島",
+      "subtitle": "森林小動物、親愛家人與我的身體",
+      "emoji": "🐾",
+      "themeColor": "#10B981",
+      "accentColor": "#F97316",
+      "badgeName": "動物好朋友徽章",
+      "badgeEmoji": "🏆",
+      "levelIds": [
+        "level-g1-animal-1",
+        "level-g1-animal-2",
+        "level-g1-animal-3",
+        "level-g1-animal-4"
+      ]
     }
   ],
   "levels": [
     {
       "id": "level-school-1",
+      "grade": 4,
       "islandId": "island-school",
       "order": 1,
       "title": "奇妙學科教室",
@@ -80,6 +156,7 @@
     },
     {
       "id": "level-school-2",
+      "grade": 4,
       "islandId": "island-school",
       "order": 2,
       "title": "魔法滴答時鐘",
@@ -98,6 +175,7 @@
     },
     {
       "id": "level-school-3",
+      "grade": 4,
       "islandId": "island-school",
       "order": 3,
       "title": "每日元氣作息",
@@ -116,6 +194,7 @@
     },
     {
       "id": "level-school-4",
+      "grade": 4,
       "islandId": "island-school",
       "order": 4,
       "title": "校園活力行動",
@@ -134,6 +213,7 @@
     },
     {
       "id": "level-school-5",
+      "grade": 4,
       "islandId": "island-school",
       "order": 5,
       "title": "下課快樂時光",
@@ -152,6 +232,7 @@
     },
     {
       "id": "level-town-1",
+      "grade": 4,
       "islandId": "island-town",
       "order": 1,
       "title": "溫馨家裡房間",
@@ -170,6 +251,7 @@
     },
     {
       "id": "level-town-2",
+      "grade": 4,
       "islandId": "island-town",
       "order": 2,
       "title": "家中可愛擺設",
@@ -188,6 +270,7 @@
     },
     {
       "id": "level-town-3",
+      "grade": 4,
       "islandId": "island-town",
       "order": 3,
       "title": "逛逛快樂城鎮",
@@ -206,6 +289,7 @@
     },
     {
       "id": "level-town-4",
+      "grade": 4,
       "islandId": "island-town",
       "order": 4,
       "title": "酷炫交通工具",
@@ -224,6 +308,7 @@
     },
     {
       "id": "level-town-5",
+      "grade": 4,
       "islandId": "island-town",
       "order": 5,
       "title": "躲貓貓位置探險",
@@ -242,6 +327,7 @@
     },
     {
       "id": "level-weather-1",
+      "grade": 4,
       "islandId": "island-weather",
       "order": 1,
       "title": "氣象小主播",
@@ -260,6 +346,7 @@
     },
     {
       "id": "level-weather-2",
+      "grade": 4,
       "islandId": "island-weather",
       "order": 2,
       "title": "冷暖好溫度",
@@ -278,6 +365,7 @@
     },
     {
       "id": "level-weather-3",
+      "grade": 4,
       "islandId": "island-weather",
       "order": 3,
       "title": "心情表情包",
@@ -296,6 +384,7 @@
     },
     {
       "id": "level-weather-4",
+      "grade": 4,
       "islandId": "island-weather",
       "order": 4,
       "title": "週末樂活趣",
@@ -314,6 +403,7 @@
     },
     {
       "id": "level-weather-5",
+      "grade": 4,
       "islandId": "island-weather",
       "order": 5,
       "title": "美味點心屋",
@@ -329,11 +419,234 @@
         "s_weather_09",
         "s_weather_10"
       ]
+    },
+    {
+      "id": "level-g1-greet-1",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "order": 1,
+      "title": "開心打招呼",
+      "emoji": "👋",
+      "wordIds": [
+        "w_g1_greet_01",
+        "w_g1_greet_02",
+        "w_g1_greet_03",
+        "w_g1_greet_04",
+        "w_g1_greet_05"
+      ],
+      "sentenceIds": [
+        "s_g1_greet_01"
+      ]
+    },
+    {
+      "id": "level-g1-greet-2",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "order": 2,
+      "title": "活力小書包",
+      "emoji": "🎒",
+      "wordIds": [
+        "w_g1_greet_06",
+        "w_g1_greet_07",
+        "w_g1_greet_08",
+        "w_g1_greet_09",
+        "w_g1_greet_10"
+      ],
+      "sentenceIds": [
+        "s_g1_greet_02",
+        "s_g1_greet_03"
+      ]
+    },
+    {
+      "id": "level-g1-greet-3",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "order": 3,
+      "title": "快樂點心桌",
+      "emoji": "🍯",
+      "wordIds": [
+        "w_g1_greet_11",
+        "w_g1_greet_12",
+        "w_g1_greet_13",
+        "w_g1_greet_14",
+        "w_g1_greet_15"
+      ],
+      "sentenceIds": [
+        "s_g1_greet_04"
+      ]
+    },
+    {
+      "id": "level-g1-greet-4",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "order": 4,
+      "title": "出發去冒險",
+      "emoji": "🗺️",
+      "wordIds": [
+        "w_g1_greet_16",
+        "w_g1_greet_17",
+        "w_g1_greet_18",
+        "w_g1_greet_19",
+        "w_g1_greet_20"
+      ],
+      "sentenceIds": [
+        "s_g1_greet_05",
+        "s_g1_greet_06"
+      ]
+    },
+    {
+      "id": "level-g1-color-1",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "order": 1,
+      "title": "數字 1 到 5",
+      "emoji": "1️⃣",
+      "wordIds": [
+        "w_g1_color_01",
+        "w_g1_color_02",
+        "w_g1_color_03",
+        "w_g1_color_04",
+        "w_g1_color_05"
+      ],
+      "sentenceIds": [
+        "s_g1_color_01"
+      ]
+    },
+    {
+      "id": "level-g1-color-2",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "order": 2,
+      "title": "數字 6 到 10",
+      "emoji": "🔟",
+      "wordIds": [
+        "w_g1_color_06",
+        "w_g1_color_07",
+        "w_g1_color_08",
+        "w_g1_color_09",
+        "w_g1_color_10"
+      ],
+      "sentenceIds": [
+        "s_g1_color_02",
+        "s_g1_color_03"
+      ]
+    },
+    {
+      "id": "level-g1-color-3",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "order": 3,
+      "title": "魔法調色盤",
+      "emoji": "🎨",
+      "wordIds": [
+        "w_g1_color_11",
+        "w_g1_color_12",
+        "w_g1_color_13",
+        "w_g1_color_14",
+        "w_g1_color_15"
+      ],
+      "sentenceIds": [
+        "s_g1_color_04"
+      ]
+    },
+    {
+      "id": "level-g1-color-4",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "order": 4,
+      "title": "星星與好物",
+      "emoji": "⭐",
+      "wordIds": [
+        "w_g1_color_16",
+        "w_g1_color_17",
+        "w_g1_color_18",
+        "w_g1_color_19",
+        "w_g1_color_20"
+      ],
+      "sentenceIds": [
+        "s_g1_color_05",
+        "s_g1_color_06"
+      ]
+    },
+    {
+      "id": "level-g1-animal-1",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "order": 1,
+      "title": "可愛小寵物",
+      "emoji": "🐱",
+      "wordIds": [
+        "w_g1_animal_01",
+        "w_g1_animal_02",
+        "w_g1_animal_03",
+        "w_g1_animal_04",
+        "w_g1_animal_05"
+      ],
+      "sentenceIds": [
+        "s_g1_animal_01"
+      ]
+    },
+    {
+      "id": "level-g1-animal-2",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "order": 2,
+      "title": "森林動物派對",
+      "emoji": "🦁",
+      "wordIds": [
+        "w_g1_animal_06",
+        "w_g1_animal_07",
+        "w_g1_animal_08",
+        "w_g1_animal_09",
+        "w_g1_animal_10"
+      ],
+      "sentenceIds": [
+        "s_g1_animal_02",
+        "s_g1_animal_03"
+      ]
+    },
+    {
+      "id": "level-g1-animal-3",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "order": 3,
+      "title": "親愛的家人",
+      "emoji": "👪",
+      "wordIds": [
+        "w_g1_animal_11",
+        "w_g1_animal_12",
+        "w_g1_animal_13",
+        "w_g1_animal_14",
+        "w_g1_animal_15"
+      ],
+      "sentenceIds": [
+        "s_g1_animal_04"
+      ]
+    },
+    {
+      "id": "level-g1-animal-4",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "order": 4,
+      "title": "認識我的身體",
+      "emoji": "✋",
+      "wordIds": [
+        "w_g1_animal_16",
+        "w_g1_animal_17",
+        "w_g1_animal_18",
+        "w_g1_animal_19",
+        "w_g1_animal_20"
+      ],
+      "sentenceIds": [
+        "s_g1_animal_05",
+        "s_g1_animal_06"
+      ]
     }
   ],
   "words": [
     {
       "id": "w_school_01",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "word": "math",
@@ -347,6 +660,7 @@
     },
     {
       "id": "w_school_02",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "word": "music",
@@ -360,6 +674,7 @@
     },
     {
       "id": "w_school_03",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "word": "art",
@@ -373,6 +688,7 @@
     },
     {
       "id": "w_school_04",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "word": "science",
@@ -386,6 +702,7 @@
     },
     {
       "id": "w_school_05",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "word": "class",
@@ -399,6 +716,7 @@
     },
     {
       "id": "w_school_06",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "word": "clock",
@@ -412,6 +730,7 @@
     },
     {
       "id": "w_school_07",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "word": "morning",
@@ -425,6 +744,7 @@
     },
     {
       "id": "w_school_08",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "word": "noon",
@@ -438,6 +758,7 @@
     },
     {
       "id": "w_school_09",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "word": "evening",
@@ -451,6 +772,7 @@
     },
     {
       "id": "w_school_10",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "word": "night",
@@ -464,6 +786,7 @@
     },
     {
       "id": "w_school_11",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "word": "wake",
@@ -477,6 +800,7 @@
     },
     {
       "id": "w_school_12",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "word": "wash",
@@ -490,6 +814,7 @@
     },
     {
       "id": "w_school_13",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "word": "lunch",
@@ -503,6 +828,7 @@
     },
     {
       "id": "w_school_14",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "word": "dinner",
@@ -516,6 +842,7 @@
     },
     {
       "id": "w_school_15",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "word": "sleep",
@@ -529,6 +856,7 @@
     },
     {
       "id": "w_school_16",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "word": "read",
@@ -542,6 +870,7 @@
     },
     {
       "id": "w_school_17",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "word": "write",
@@ -555,6 +884,7 @@
     },
     {
       "id": "w_school_18",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "word": "sing",
@@ -568,6 +898,7 @@
     },
     {
       "id": "w_school_19",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "word": "draw",
@@ -581,6 +912,7 @@
     },
     {
       "id": "w_school_20",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "word": "study",
@@ -594,6 +926,7 @@
     },
     {
       "id": "w_school_21",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "word": "school",
@@ -607,6 +940,7 @@
     },
     {
       "id": "w_school_22",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "word": "teacher",
@@ -620,6 +954,7 @@
     },
     {
       "id": "w_school_23",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "word": "student",
@@ -633,6 +968,7 @@
     },
     {
       "id": "w_school_24",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "word": "desk",
@@ -646,6 +982,7 @@
     },
     {
       "id": "w_school_25",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "word": "homework",
@@ -659,6 +996,7 @@
     },
     {
       "id": "w_town_01",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "word": "home",
@@ -672,6 +1010,7 @@
     },
     {
       "id": "w_town_02",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "word": "bedroom",
@@ -685,6 +1024,7 @@
     },
     {
       "id": "w_town_03",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "word": "kitchen",
@@ -698,6 +1038,7 @@
     },
     {
       "id": "w_town_04",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "word": "bathroom",
@@ -711,6 +1052,7 @@
     },
     {
       "id": "w_town_05",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "word": "garden",
@@ -724,6 +1066,7 @@
     },
     {
       "id": "w_town_06",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "word": "sofa",
@@ -737,6 +1080,7 @@
     },
     {
       "id": "w_town_07",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "word": "table",
@@ -750,6 +1094,7 @@
     },
     {
       "id": "w_town_08",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "word": "lamp",
@@ -763,6 +1108,7 @@
     },
     {
       "id": "w_town_09",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "word": "window",
@@ -776,6 +1122,7 @@
     },
     {
       "id": "w_town_10",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "word": "door",
@@ -789,6 +1136,7 @@
     },
     {
       "id": "w_town_11",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "word": "park",
@@ -802,6 +1150,7 @@
     },
     {
       "id": "w_town_12",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "word": "zoo",
@@ -815,6 +1164,7 @@
     },
     {
       "id": "w_town_13",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "word": "library",
@@ -828,6 +1178,7 @@
     },
     {
       "id": "w_town_14",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "word": "store",
@@ -841,6 +1192,7 @@
     },
     {
       "id": "w_town_15",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "word": "hospital",
@@ -854,6 +1206,7 @@
     },
     {
       "id": "w_town_16",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "word": "bus",
@@ -867,6 +1220,7 @@
     },
     {
       "id": "w_town_17",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "word": "bike",
@@ -880,6 +1234,7 @@
     },
     {
       "id": "w_town_18",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "word": "train",
@@ -893,6 +1248,7 @@
     },
     {
       "id": "w_town_19",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "word": "car",
@@ -906,6 +1262,7 @@
     },
     {
       "id": "w_town_20",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "word": "taxi",
@@ -919,6 +1276,7 @@
     },
     {
       "id": "w_town_21",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "word": "under",
@@ -932,6 +1290,7 @@
     },
     {
       "id": "w_town_22",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "word": "near",
@@ -945,6 +1304,7 @@
     },
     {
       "id": "w_town_23",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "word": "behind",
@@ -958,6 +1318,7 @@
     },
     {
       "id": "w_town_24",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "word": "inside",
@@ -971,6 +1332,7 @@
     },
     {
       "id": "w_town_25",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "word": "outside",
@@ -984,6 +1346,7 @@
     },
     {
       "id": "w_weather_01",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "word": "sunny",
@@ -997,6 +1360,7 @@
     },
     {
       "id": "w_weather_02",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "word": "rainy",
@@ -1010,6 +1374,7 @@
     },
     {
       "id": "w_weather_03",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "word": "windy",
@@ -1023,6 +1388,7 @@
     },
     {
       "id": "w_weather_04",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "word": "cloudy",
@@ -1036,6 +1402,7 @@
     },
     {
       "id": "w_weather_05",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "word": "snowy",
@@ -1049,6 +1416,7 @@
     },
     {
       "id": "w_weather_06",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "word": "hot",
@@ -1062,6 +1430,7 @@
     },
     {
       "id": "w_weather_07",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "word": "cold",
@@ -1075,6 +1444,7 @@
     },
     {
       "id": "w_weather_08",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "word": "warm",
@@ -1088,6 +1458,7 @@
     },
     {
       "id": "w_weather_09",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "word": "cool",
@@ -1101,6 +1472,7 @@
     },
     {
       "id": "w_weather_10",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "word": "summer",
@@ -1114,6 +1486,7 @@
     },
     {
       "id": "w_weather_11",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "word": "happy",
@@ -1127,6 +1500,7 @@
     },
     {
       "id": "w_weather_12",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "word": "sad",
@@ -1140,6 +1514,7 @@
     },
     {
       "id": "w_weather_13",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "word": "angry",
@@ -1153,6 +1528,7 @@
     },
     {
       "id": "w_weather_14",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "word": "tired",
@@ -1166,6 +1542,7 @@
     },
     {
       "id": "w_weather_15",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "word": "hungry",
@@ -1179,6 +1556,7 @@
     },
     {
       "id": "w_weather_16",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "word": "swim",
@@ -1192,6 +1570,7 @@
     },
     {
       "id": "w_weather_17",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "word": "dance",
@@ -1205,6 +1584,7 @@
     },
     {
       "id": "w_weather_18",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "word": "camp",
@@ -1218,6 +1598,7 @@
     },
     {
       "id": "w_weather_19",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "word": "picnic",
@@ -1231,6 +1612,7 @@
     },
     {
       "id": "w_weather_20",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "word": "soccer",
@@ -1244,6 +1626,7 @@
     },
     {
       "id": "w_weather_21",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "word": "juice",
@@ -1257,6 +1640,7 @@
     },
     {
       "id": "w_weather_22",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "word": "bread",
@@ -1270,6 +1654,7 @@
     },
     {
       "id": "w_weather_23",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "word": "noodles",
@@ -1283,6 +1668,7 @@
     },
     {
       "id": "w_weather_24",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "word": "salad",
@@ -1296,6 +1682,7 @@
     },
     {
       "id": "w_weather_25",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "word": "cookie",
@@ -1306,11 +1693,852 @@
       "audioNormal": "audio/normal/w_weather_25.m4a",
       "audioSlow": "audio/slow/w_weather_25.m4a",
       "audioHalf": "./audio/half/w_weather_25.m4a"
+    },
+    {
+      "id": "w_g1_greet_01",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "word": "hi",
+      "phonics": "hi",
+      "zh": "嗨／你好",
+      "emoji": "👋",
+      "category": "greeting",
+      "audioNormal": "./audio/normal/w_g1_greet_01.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_01.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_01.m4a"
+    },
+    {
+      "id": "w_g1_greet_02",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "word": "bye",
+      "phonics": "bye",
+      "zh": "再見",
+      "emoji": "🙋",
+      "category": "greeting",
+      "audioNormal": "./audio/normal/w_g1_greet_02.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_02.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_02.m4a"
+    },
+    {
+      "id": "w_g1_greet_03",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "word": "sun",
+      "phonics": "sun",
+      "zh": "太陽",
+      "emoji": "☀️",
+      "category": "nature",
+      "audioNormal": "./audio/normal/w_g1_greet_03.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_03.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_03.m4a"
+    },
+    {
+      "id": "w_g1_greet_04",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "word": "ant",
+      "phonics": "ant",
+      "zh": "螞蟻",
+      "emoji": "🐜",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_greet_04.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_04.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_04.m4a"
+    },
+    {
+      "id": "w_g1_greet_05",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "word": "pig",
+      "phonics": "pig",
+      "zh": "小豬",
+      "emoji": "🐷",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_greet_05.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_05.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_05.m4a"
+    },
+    {
+      "id": "w_g1_greet_06",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "word": "bag",
+      "phonics": "bag",
+      "zh": "書包／袋子",
+      "emoji": "🎒",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_06.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_06.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_06.m4a"
+    },
+    {
+      "id": "w_g1_greet_07",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "word": "pen",
+      "phonics": "pen",
+      "zh": "原子筆",
+      "emoji": "🖊️",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_07.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_07.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_07.m4a"
+    },
+    {
+      "id": "w_g1_greet_08",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "word": "cap",
+      "phonics": "cap",
+      "zh": "鴨舌帽",
+      "emoji": "🧢",
+      "category": "clothing",
+      "audioNormal": "./audio/normal/w_g1_greet_08.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_08.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_08.m4a"
+    },
+    {
+      "id": "w_g1_greet_09",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "word": "hat",
+      "phonics": "hat",
+      "zh": "帽子",
+      "emoji": "👒",
+      "category": "clothing",
+      "audioNormal": "./audio/normal/w_g1_greet_09.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_09.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_09.m4a"
+    },
+    {
+      "id": "w_g1_greet_10",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "word": "key",
+      "phonics": "key",
+      "zh": "鑰匙",
+      "emoji": "🔑",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_10.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_10.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_10.m4a"
+    },
+    {
+      "id": "w_g1_greet_11",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "word": "cup",
+      "phonics": "cup",
+      "zh": "杯子",
+      "emoji": "🥤",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_11.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_11.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_11.m4a"
+    },
+    {
+      "id": "w_g1_greet_12",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "word": "egg",
+      "phonics": "egg",
+      "zh": "雞蛋",
+      "emoji": "🥚",
+      "category": "food",
+      "audioNormal": "./audio/normal/w_g1_greet_12.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_12.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_12.m4a"
+    },
+    {
+      "id": "w_g1_greet_13",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "word": "jam",
+      "phonics": "jam",
+      "zh": "果醬",
+      "emoji": "🍯",
+      "category": "food",
+      "audioNormal": "./audio/normal/w_g1_greet_13.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_13.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_13.m4a"
+    },
+    {
+      "id": "w_g1_greet_14",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "word": "box",
+      "phonics": "box",
+      "zh": "盒子",
+      "emoji": "📦",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_14.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_14.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_14.m4a"
+    },
+    {
+      "id": "w_g1_greet_15",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "word": "bed",
+      "phonics": "bed",
+      "zh": "床",
+      "emoji": "🛏️",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_15.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_15.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_15.m4a"
+    },
+    {
+      "id": "w_g1_greet_16",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "word": "bus",
+      "phonics": "bus",
+      "zh": "公車",
+      "emoji": "🚌",
+      "category": "transport",
+      "audioNormal": "./audio/normal/w_g1_greet_16.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_16.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_16.m4a"
+    },
+    {
+      "id": "w_g1_greet_17",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "word": "van",
+      "phonics": "van",
+      "zh": "廂型車",
+      "emoji": "🚐",
+      "category": "transport",
+      "audioNormal": "./audio/normal/w_g1_greet_17.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_17.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_17.m4a"
+    },
+    {
+      "id": "w_g1_greet_18",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "word": "map",
+      "phonics": "map",
+      "zh": "地圖",
+      "emoji": "🗺️",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_18.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_18.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_18.m4a"
+    },
+    {
+      "id": "w_g1_greet_19",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "word": "fan",
+      "phonics": "fan",
+      "zh": "扇子／風扇",
+      "emoji": "🪭",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_19.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_19.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_19.m4a"
+    },
+    {
+      "id": "w_g1_greet_20",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "word": "net",
+      "phonics": "net",
+      "zh": "網子",
+      "emoji": "🥅",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_greet_20.m4a",
+      "audioSlow": "./audio/slow/w_g1_greet_20.m4a",
+      "audioHalf": "./audio/half/w_g1_greet_20.m4a"
+    },
+    {
+      "id": "w_g1_color_01",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "word": "one",
+      "phonics": "one",
+      "zh": "一",
+      "emoji": "1️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_01.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_01.m4a",
+      "audioHalf": "./audio/half/w_g1_color_01.m4a"
+    },
+    {
+      "id": "w_g1_color_02",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "word": "two",
+      "phonics": "two",
+      "zh": "二",
+      "emoji": "2️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_02.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_02.m4a",
+      "audioHalf": "./audio/half/w_g1_color_02.m4a"
+    },
+    {
+      "id": "w_g1_color_03",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "word": "three",
+      "phonics": "three",
+      "zh": "三",
+      "emoji": "3️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_03.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_03.m4a",
+      "audioHalf": "./audio/half/w_g1_color_03.m4a"
+    },
+    {
+      "id": "w_g1_color_04",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "word": "four",
+      "phonics": "four",
+      "zh": "四",
+      "emoji": "4️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_04.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_04.m4a",
+      "audioHalf": "./audio/half/w_g1_color_04.m4a"
+    },
+    {
+      "id": "w_g1_color_05",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "word": "five",
+      "phonics": "five",
+      "zh": "五",
+      "emoji": "5️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_05.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_05.m4a",
+      "audioHalf": "./audio/half/w_g1_color_05.m4a"
+    },
+    {
+      "id": "w_g1_color_06",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "word": "six",
+      "phonics": "six",
+      "zh": "六",
+      "emoji": "6️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_06.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_06.m4a",
+      "audioHalf": "./audio/half/w_g1_color_06.m4a"
+    },
+    {
+      "id": "w_g1_color_07",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "word": "seven",
+      "phonics": "sev-en",
+      "zh": "七",
+      "emoji": "7️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_07.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_07.m4a",
+      "audioHalf": "./audio/half/w_g1_color_07.m4a"
+    },
+    {
+      "id": "w_g1_color_08",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "word": "eight",
+      "phonics": "eight",
+      "zh": "八",
+      "emoji": "8️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_08.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_08.m4a",
+      "audioHalf": "./audio/half/w_g1_color_08.m4a"
+    },
+    {
+      "id": "w_g1_color_09",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "word": "nine",
+      "phonics": "nine",
+      "zh": "九",
+      "emoji": "9️⃣",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_09.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_09.m4a",
+      "audioHalf": "./audio/half/w_g1_color_09.m4a"
+    },
+    {
+      "id": "w_g1_color_10",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "word": "ten",
+      "phonics": "ten",
+      "zh": "十",
+      "emoji": "🔟",
+      "category": "number",
+      "audioNormal": "./audio/normal/w_g1_color_10.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_10.m4a",
+      "audioHalf": "./audio/half/w_g1_color_10.m4a"
+    },
+    {
+      "id": "w_g1_color_11",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "word": "red",
+      "phonics": "red",
+      "zh": "紅色",
+      "emoji": "🔴",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_11.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_11.m4a",
+      "audioHalf": "./audio/half/w_g1_color_11.m4a"
+    },
+    {
+      "id": "w_g1_color_12",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "word": "blue",
+      "phonics": "blue",
+      "zh": "藍色",
+      "emoji": "🔵",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_12.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_12.m4a",
+      "audioHalf": "./audio/half/w_g1_color_12.m4a"
+    },
+    {
+      "id": "w_g1_color_13",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "word": "green",
+      "phonics": "green",
+      "zh": "綠色",
+      "emoji": "🟢",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_13.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_13.m4a",
+      "audioHalf": "./audio/half/w_g1_color_13.m4a"
+    },
+    {
+      "id": "w_g1_color_14",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "word": "pink",
+      "phonics": "pink",
+      "zh": "粉紅色",
+      "emoji": "💗",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_14.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_14.m4a",
+      "audioHalf": "./audio/half/w_g1_color_14.m4a"
+    },
+    {
+      "id": "w_g1_color_15",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "word": "black",
+      "phonics": "black",
+      "zh": "黑色",
+      "emoji": "⚫",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_15.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_15.m4a",
+      "audioHalf": "./audio/half/w_g1_color_15.m4a"
+    },
+    {
+      "id": "w_g1_color_16",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "word": "white",
+      "phonics": "white",
+      "zh": "白色",
+      "emoji": "⚪",
+      "category": "color",
+      "audioNormal": "./audio/normal/w_g1_color_16.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_16.m4a",
+      "audioHalf": "./audio/half/w_g1_color_16.m4a"
+    },
+    {
+      "id": "w_g1_color_17",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "word": "book",
+      "phonics": "book",
+      "zh": "書本",
+      "emoji": "📘",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_color_17.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_17.m4a",
+      "audioHalf": "./audio/half/w_g1_color_17.m4a"
+    },
+    {
+      "id": "w_g1_color_18",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "word": "desk",
+      "phonics": "desk",
+      "zh": "書桌",
+      "emoji": "🪑",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_color_18.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_18.m4a",
+      "audioHalf": "./audio/half/w_g1_color_18.m4a"
+    },
+    {
+      "id": "w_g1_color_19",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "word": "star",
+      "phonics": "star",
+      "zh": "星星",
+      "emoji": "⭐",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_color_19.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_19.m4a",
+      "audioHalf": "./audio/half/w_g1_color_19.m4a"
+    },
+    {
+      "id": "w_g1_color_20",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "word": "ball",
+      "phonics": "ball",
+      "zh": "球",
+      "emoji": "⚽",
+      "category": "object",
+      "audioNormal": "./audio/normal/w_g1_color_20.m4a",
+      "audioSlow": "./audio/slow/w_g1_color_20.m4a",
+      "audioHalf": "./audio/half/w_g1_color_20.m4a"
+    },
+    {
+      "id": "w_g1_animal_01",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "word": "cat",
+      "phonics": "cat",
+      "zh": "貓咪",
+      "emoji": "🐱",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_01.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_01.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_01.m4a"
+    },
+    {
+      "id": "w_g1_animal_02",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "word": "dog",
+      "phonics": "dog",
+      "zh": "小狗",
+      "emoji": "🐶",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_02.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_02.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_02.m4a"
+    },
+    {
+      "id": "w_g1_animal_03",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "word": "bird",
+      "phonics": "bird",
+      "zh": "小鳥",
+      "emoji": "🐦",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_03.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_03.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_03.m4a"
+    },
+    {
+      "id": "w_g1_animal_04",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "word": "fish",
+      "phonics": "fish",
+      "zh": "小魚",
+      "emoji": "🐟",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_04.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_04.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_04.m4a"
+    },
+    {
+      "id": "w_g1_animal_05",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "word": "duck",
+      "phonics": "duck",
+      "zh": "鴨子",
+      "emoji": "🦆",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_05.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_05.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_05.m4a"
+    },
+    {
+      "id": "w_g1_animal_06",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "word": "frog",
+      "phonics": "frog",
+      "zh": "青蛙",
+      "emoji": "🐸",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_06.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_06.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_06.m4a"
+    },
+    {
+      "id": "w_g1_animal_07",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "word": "bear",
+      "phonics": "bear",
+      "zh": "小熊",
+      "emoji": "🐻",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_07.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_07.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_07.m4a"
+    },
+    {
+      "id": "w_g1_animal_08",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "word": "lion",
+      "phonics": "li-on",
+      "zh": "獅子",
+      "emoji": "🦁",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_08.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_08.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_08.m4a"
+    },
+    {
+      "id": "w_g1_animal_09",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "word": "cow",
+      "phonics": "cow",
+      "zh": "乳牛",
+      "emoji": "🐮",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_09.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_09.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_09.m4a"
+    },
+    {
+      "id": "w_g1_animal_10",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "word": "bee",
+      "phonics": "bee",
+      "zh": "蜜蜂",
+      "emoji": "🐝",
+      "category": "animal",
+      "audioNormal": "./audio/normal/w_g1_animal_10.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_10.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_10.m4a"
+    },
+    {
+      "id": "w_g1_animal_11",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "word": "mom",
+      "phonics": "mom",
+      "zh": "媽媽",
+      "emoji": "👩",
+      "category": "family",
+      "audioNormal": "./audio/normal/w_g1_animal_11.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_11.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_11.m4a"
+    },
+    {
+      "id": "w_g1_animal_12",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "word": "dad",
+      "phonics": "dad",
+      "zh": "爸爸",
+      "emoji": "👨",
+      "category": "family",
+      "audioNormal": "./audio/normal/w_g1_animal_12.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_12.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_12.m4a"
+    },
+    {
+      "id": "w_g1_animal_13",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "word": "boy",
+      "phonics": "boy",
+      "zh": "男孩",
+      "emoji": "👦",
+      "category": "family",
+      "audioNormal": "./audio/normal/w_g1_animal_13.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_13.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_13.m4a"
+    },
+    {
+      "id": "w_g1_animal_14",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "word": "girl",
+      "phonics": "girl",
+      "zh": "女孩",
+      "emoji": "👧",
+      "category": "family",
+      "audioNormal": "./audio/normal/w_g1_animal_14.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_14.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_14.m4a"
+    },
+    {
+      "id": "w_g1_animal_15",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "word": "baby",
+      "phonics": "ba-by",
+      "zh": "寶寶",
+      "emoji": "👶",
+      "category": "family",
+      "audioNormal": "./audio/normal/w_g1_animal_15.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_15.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_15.m4a"
+    },
+    {
+      "id": "w_g1_animal_16",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "word": "eye",
+      "phonics": "eye",
+      "zh": "眼睛",
+      "emoji": "👁️",
+      "category": "body",
+      "audioNormal": "./audio/normal/w_g1_animal_16.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_16.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_16.m4a"
+    },
+    {
+      "id": "w_g1_animal_17",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "word": "ear",
+      "phonics": "ear",
+      "zh": "耳朵",
+      "emoji": "👂",
+      "category": "body",
+      "audioNormal": "./audio/normal/w_g1_animal_17.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_17.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_17.m4a"
+    },
+    {
+      "id": "w_g1_animal_18",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "word": "nose",
+      "phonics": "nose",
+      "zh": "鼻子",
+      "emoji": "👃",
+      "category": "body",
+      "audioNormal": "./audio/normal/w_g1_animal_18.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_18.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_18.m4a"
+    },
+    {
+      "id": "w_g1_animal_19",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "word": "hand",
+      "phonics": "hand",
+      "zh": "手",
+      "emoji": "✋",
+      "category": "body",
+      "audioNormal": "./audio/normal/w_g1_animal_19.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_19.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_19.m4a"
+    },
+    {
+      "id": "w_g1_animal_20",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "word": "foot",
+      "phonics": "foot",
+      "zh": "腳",
+      "emoji": "🦶",
+      "category": "body",
+      "audioNormal": "./audio/normal/w_g1_animal_20.m4a",
+      "audioSlow": "./audio/slow/w_g1_animal_20.m4a",
+      "audioHalf": "./audio/half/w_g1_animal_20.m4a"
     }
   ],
   "sentences": [
     {
       "id": "s_school_01",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "en": "I like music class.",
@@ -1328,6 +2556,7 @@
     },
     {
       "id": "s_school_02",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-1",
       "en": "Math and art are fun!",
@@ -1346,6 +2575,7 @@
     },
     {
       "id": "s_school_03",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "en": "What time is it now?",
@@ -1364,6 +2594,7 @@
     },
     {
       "id": "s_school_04",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-2",
       "en": "Good morning, my dear friend!",
@@ -1382,6 +2613,7 @@
     },
     {
       "id": "s_school_05",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "en": "It is time for lunch.",
@@ -1400,6 +2632,7 @@
     },
     {
       "id": "s_school_06",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-3",
       "en": "I sleep early at night.",
@@ -1418,6 +2651,7 @@
     },
     {
       "id": "s_school_07",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "en": "She can read this book.",
@@ -1436,6 +2670,7 @@
     },
     {
       "id": "s_school_08",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-4",
       "en": "We sing and draw together.",
@@ -1454,6 +2689,7 @@
     },
     {
       "id": "s_school_09",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "en": "My teacher is very kind.",
@@ -1472,6 +2708,7 @@
     },
     {
       "id": "s_school_10",
+      "grade": 4,
       "islandId": "island-school",
       "levelId": "level-school-5",
       "en": "I do my homework first.",
@@ -1490,6 +2727,7 @@
     },
     {
       "id": "s_town_01",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "en": "Dad is in the kitchen.",
@@ -1508,6 +2746,7 @@
     },
     {
       "id": "s_town_02",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-1",
       "en": "My bedroom is very clean.",
@@ -1526,6 +2765,7 @@
     },
     {
       "id": "s_town_03",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "en": "Please open the big window.",
@@ -1544,6 +2784,7 @@
     },
     {
       "id": "s_town_04",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-2",
       "en": "Our cat sits on the sofa.",
@@ -1563,6 +2804,7 @@
     },
     {
       "id": "s_town_05",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "en": "Let us go to the zoo!",
@@ -1582,6 +2824,7 @@
     },
     {
       "id": "s_town_06",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-3",
       "en": "Where is the city library?",
@@ -1600,6 +2843,7 @@
     },
     {
       "id": "s_town_07",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "en": "I go to school by bus.",
@@ -1619,6 +2863,7 @@
     },
     {
       "id": "s_town_08",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-4",
       "en": "He rides his green bike.",
@@ -1637,6 +2882,7 @@
     },
     {
       "id": "s_town_09",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "en": "The ball is under the table.",
@@ -1656,6 +2902,7 @@
     },
     {
       "id": "s_town_10",
+      "grade": 4,
       "islandId": "island-town",
       "levelId": "level-town-5",
       "en": "A nice park is near here.",
@@ -1675,6 +2922,7 @@
     },
     {
       "id": "s_weather_01",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "en": "How is the weather today?",
@@ -1693,6 +2941,7 @@
     },
     {
       "id": "s_weather_02",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-1",
       "en": "It is sunny and warm.",
@@ -1711,6 +2960,7 @@
     },
     {
       "id": "s_weather_03",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "en": "Summer days are very hot.",
@@ -1729,6 +2979,7 @@
     },
     {
       "id": "s_weather_04",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-2",
       "en": "Today feels cool and nice.",
@@ -1747,6 +2998,7 @@
     },
     {
       "id": "s_weather_05",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "en": "Are you happy right now?",
@@ -1765,6 +3017,7 @@
     },
     {
       "id": "s_weather_06",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-3",
       "en": "I feel a little hungry.",
@@ -1783,6 +3036,7 @@
     },
     {
       "id": "s_weather_07",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "en": "We can swim in summer.",
@@ -1801,6 +3055,7 @@
     },
     {
       "id": "s_weather_08",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-4",
       "en": "They play soccer every Sunday.",
@@ -1819,6 +3074,7 @@
     },
     {
       "id": "s_weather_09",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "en": "I want some orange juice.",
@@ -1837,6 +3093,7 @@
     },
     {
       "id": "s_weather_10",
+      "grade": 4,
       "islandId": "island-weather",
       "levelId": "level-weather-5",
       "en": "This warm bread tastes great!",
@@ -1852,6 +3109,315 @@
       "audioNormal": "audio/normal/s_weather_10.m4a",
       "audioSlow": "audio/slow/s_weather_10.m4a",
       "audioHalf": "./audio/half/s_weather_10.m4a"
+    },
+    {
+      "id": "s_g1_greet_01",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-1",
+      "en": "Good morning!",
+      "zh": "早安！",
+      "tokens": [
+        "Good",
+        "morning!"
+      ],
+      "emoji": "🌅",
+      "audioNormal": "./audio/normal/s_g1_greet_01.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_01.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_01.m4a"
+    },
+    {
+      "id": "s_g1_greet_02",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "en": "Hi, I am Sam.",
+      "zh": "嗨，我是山姆。",
+      "tokens": [
+        "Hi,",
+        "I",
+        "am",
+        "Sam."
+      ],
+      "emoji": "👋",
+      "audioNormal": "./audio/normal/s_g1_greet_02.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_02.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_02.m4a"
+    },
+    {
+      "id": "s_g1_greet_03",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-2",
+      "en": "It is a bag.",
+      "zh": "它是一個書包。",
+      "tokens": [
+        "It",
+        "is",
+        "a",
+        "bag."
+      ],
+      "emoji": "🎒",
+      "audioNormal": "./audio/normal/s_g1_greet_03.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_03.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_03.m4a"
+    },
+    {
+      "id": "s_g1_greet_04",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-3",
+      "en": "Thank you!",
+      "zh": "謝謝你！",
+      "tokens": [
+        "Thank",
+        "you!"
+      ],
+      "emoji": "🙏",
+      "audioNormal": "./audio/normal/s_g1_greet_04.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_04.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_04.m4a"
+    },
+    {
+      "id": "s_g1_greet_05",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "en": "I am happy.",
+      "zh": "我很開心。",
+      "tokens": [
+        "I",
+        "am",
+        "happy."
+      ],
+      "emoji": "😊",
+      "audioNormal": "./audio/normal/s_g1_greet_05.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_05.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_05.m4a"
+    },
+    {
+      "id": "s_g1_greet_06",
+      "grade": 1,
+      "islandId": "island-g1-greet",
+      "levelId": "level-g1-greet-4",
+      "en": "See you soon!",
+      "zh": "待會見！",
+      "tokens": [
+        "See",
+        "you",
+        "soon!"
+      ],
+      "emoji": "🙋",
+      "audioNormal": "./audio/normal/s_g1_greet_06.m4a",
+      "audioSlow": "./audio/slow/s_g1_greet_06.m4a",
+      "audioHalf": "./audio/half/s_g1_greet_06.m4a"
+    },
+    {
+      "id": "s_g1_color_01",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-1",
+      "en": "Count to five!",
+      "zh": "數到五！",
+      "tokens": [
+        "Count",
+        "to",
+        "five!"
+      ],
+      "emoji": "🖐️",
+      "audioNormal": "./audio/normal/s_g1_color_01.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_01.m4a",
+      "audioHalf": "./audio/half/s_g1_color_01.m4a"
+    },
+    {
+      "id": "s_g1_color_02",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "en": "I am seven.",
+      "zh": "我七歲。",
+      "tokens": [
+        "I",
+        "am",
+        "seven."
+      ],
+      "emoji": "🎂",
+      "audioNormal": "./audio/normal/s_g1_color_02.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_02.m4a",
+      "audioHalf": "./audio/half/s_g1_color_02.m4a"
+    },
+    {
+      "id": "s_g1_color_03",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-2",
+      "en": "I see ten.",
+      "zh": "我看見十。",
+      "tokens": [
+        "I",
+        "see",
+        "ten."
+      ],
+      "emoji": "🔟",
+      "audioNormal": "./audio/normal/s_g1_color_03.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_03.m4a",
+      "audioHalf": "./audio/half/s_g1_color_03.m4a"
+    },
+    {
+      "id": "s_g1_color_04",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-3",
+      "en": "This is red.",
+      "zh": "這是紅色的。",
+      "tokens": [
+        "This",
+        "is",
+        "red."
+      ],
+      "emoji": "🔴",
+      "audioNormal": "./audio/normal/s_g1_color_04.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_04.m4a",
+      "audioHalf": "./audio/half/s_g1_color_04.m4a"
+    },
+    {
+      "id": "s_g1_color_05",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "en": "I like blue.",
+      "zh": "我喜歡藍色。",
+      "tokens": [
+        "I",
+        "like",
+        "blue."
+      ],
+      "emoji": "🔵",
+      "audioNormal": "./audio/normal/s_g1_color_05.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_05.m4a",
+      "audioHalf": "./audio/half/s_g1_color_05.m4a"
+    },
+    {
+      "id": "s_g1_color_06",
+      "grade": 1,
+      "islandId": "island-g1-color",
+      "levelId": "level-g1-color-4",
+      "en": "It is a star.",
+      "zh": "它是一顆星星。",
+      "tokens": [
+        "It",
+        "is",
+        "a",
+        "star."
+      ],
+      "emoji": "⭐",
+      "audioNormal": "./audio/normal/s_g1_color_06.m4a",
+      "audioSlow": "./audio/slow/s_g1_color_06.m4a",
+      "audioHalf": "./audio/half/s_g1_color_06.m4a"
+    },
+    {
+      "id": "s_g1_animal_01",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-1",
+      "en": "It is a cat.",
+      "zh": "它是一隻貓咪。",
+      "tokens": [
+        "It",
+        "is",
+        "a",
+        "cat."
+      ],
+      "emoji": "🐱",
+      "audioNormal": "./audio/normal/s_g1_animal_01.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_01.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_01.m4a"
+    },
+    {
+      "id": "s_g1_animal_02",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "en": "I see a dog.",
+      "zh": "我看見一隻小狗。",
+      "tokens": [
+        "I",
+        "see",
+        "a",
+        "dog."
+      ],
+      "emoji": "🐶",
+      "audioNormal": "./audio/normal/s_g1_animal_02.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_02.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_02.m4a"
+    },
+    {
+      "id": "s_g1_animal_03",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-2",
+      "en": "Look! A bee!",
+      "zh": "看！一隻蜜蜂！",
+      "tokens": [
+        "Look!",
+        "A",
+        "bee!"
+      ],
+      "emoji": "🐝",
+      "audioNormal": "./audio/normal/s_g1_animal_03.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_03.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_03.m4a"
+    },
+    {
+      "id": "s_g1_animal_04",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-3",
+      "en": "I love Mom.",
+      "zh": "我愛媽媽。",
+      "tokens": [
+        "I",
+        "love",
+        "Mom."
+      ],
+      "emoji": "❤️",
+      "audioNormal": "./audio/normal/s_g1_animal_04.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_04.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_04.m4a"
+    },
+    {
+      "id": "s_g1_animal_05",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "en": "This is Dad.",
+      "zh": "這是爸爸。",
+      "tokens": [
+        "This",
+        "is",
+        "Dad."
+      ],
+      "emoji": "👨",
+      "audioNormal": "./audio/normal/s_g1_animal_05.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_05.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_05.m4a"
+    },
+    {
+      "id": "s_g1_animal_06",
+      "grade": 1,
+      "islandId": "island-g1-animal",
+      "levelId": "level-g1-animal-4",
+      "en": "Clap your hands!",
+      "zh": "拍拍你的手！",
+      "tokens": [
+        "Clap",
+        "your",
+        "hands!"
+      ],
+      "emoji": "👏",
+      "audioNormal": "./audio/normal/s_g1_animal_06.m4a",
+      "audioSlow": "./audio/slow/s_g1_animal_06.m4a",
+      "audioHalf": "./audio/half/s_g1_animal_06.m4a"
     }
   ]
 }

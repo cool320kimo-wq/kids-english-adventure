@@ -1,5 +1,6 @@
-// 單字探險島 Service Worker — 100% 離線優先快取引擎（v2：含 315 支三段速度音檔）
-const CACHE_NAME = 'wia-cache-v2';
+// 單字探險島 Service Worker — 100% 離線優先快取引擎（v3：雙年級共 549 支三段速度音檔）
+const CACHE_NAME = 'wia-cache-v3';
+const MIN_AUDIO_CACHE_COUNT = 549;
 
 const APP_SHELL_URLS = [
   './',
@@ -129,10 +130,22 @@ self.addEventListener('message', (event) => {
         try {
           const cache = await caches.open(CACHE_NAME);
           const keys = await cache.keys();
+          let expectedAudioCount = MIN_AUDIO_CACHE_COUNT;
+          try {
+            const manifestResp = await cache.match('./data/audio-manifest.json');
+            if (manifestResp && manifestResp.ok) {
+              const manifest = await manifestResp.clone().json();
+              if (Number.isFinite(manifest.count) && manifest.count >= MIN_AUDIO_CACHE_COUNT) {
+                expectedAudioCount = manifest.count;
+              }
+            }
+          } catch {
+            // 沿用預設門檻 549
+          }
           const msg = {
             type: 'SW_CACHE_STATUS',
             ready: keys.length >= APP_SHELL_URLS.length,
-            audioReady: keys.length >= 315,
+            audioReady: keys.length >= expectedAudioCount,
             cachedCount: keys.length,
           };
           if (event.source && typeof event.source.postMessage === 'function') {

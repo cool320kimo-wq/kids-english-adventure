@@ -271,7 +271,7 @@ export function renderIslandHeader(island, summary = {}) {
         </button>
         <div class="island-header__badge ${badgeUnlocked ? "is-unlocked" : "is-locked"}">
           <span aria-hidden="true">${badgeUnlocked ? escapeHtml(island.badgeEmoji || "🏅") : "🔒"}</span>
-          <span>${badgeUnlocked ? `已獲得 ${escapeHtml(island.badgeName)}` : `破完 5 關解鎖「${escapeHtml(island.badgeName)}」`}</span>
+          <span>${badgeUnlocked ? `已獲得 ${escapeHtml(island.badgeName)}` : `破完 ${totalLevels} 關解鎖「${escapeHtml(island.badgeName)}」`}</span>
         </div>
       </div>
 
@@ -695,7 +695,7 @@ export function renderStageMatching(question, state = {}) {
 
       ${solved ? `
         <div class="stage-next-bar">
-          <div class="stage-next-bar__msg">🌟 超強記憶力！4 組全部配對成功！</div>
+          <div class="stage-next-bar__msg">🌟 超強記憶力！${totalPairs} 組全部配對成功！</div>
           <button type="button" class="btn btn-success btn-lg" data-action="next-question">
             <span>前往下一階段</span>
             <span aria-hidden="true">➡️</span>
@@ -1075,14 +1075,25 @@ export function renderEyeRestModal(minutesPlayed = 15) {
 }
 
 /**
- * 15. renderParentView(stats, wrongItems, settings)
+ * 15. renderParentView(stats, wrongItems, settings, gradeMeta)
  */
-export function renderParentView(stats = {}, wrongItems = [], settings = {}) {
+export function renderParentView(stats = {}, wrongItems = [], settings = {}, gradeMeta = null) {
+  const selectedGrade = String(gradeMeta?.id ?? settings.selectedGrade ?? stats.gradeId ?? "4") === "1" ? "1" : "4";
+  const defaultMeta = selectedGrade === "1"
+    ? { id: "1", label: "國小一年級（入門）", shortLabel: "一年級", badge: "🌱" }
+    : { id: "4", label: "國小四年級（康軒主題）", shortLabel: "四年級", badge: "🚀" };
+  const activeMeta = {
+    id: selectedGrade,
+    label: gradeMeta?.label || defaultMeta.label,
+    shortLabel: gradeMeta?.shortLabel || defaultMeta.shortLabel,
+    badge: gradeMeta?.badge || defaultMeta.badge,
+  };
+
   const completedLevels = Number(stats.completedLevels) || 0;
-  const totalLevels = Number(stats.totalLevels) || 15;
+  const totalLevels = Number(stats.totalLevels) || (selectedGrade === "1" ? 12 : 15);
   const totalStars = Number(stats.totalStars) || 0;
   const masteredItems = Number(stats.masteredItems) || 0;
-  const totalItems = Number(stats.totalItems) || 105;
+  const totalItems = Number(stats.totalItems) || (selectedGrade === "1" ? 78 : 105);
   const todayMinutes = Number(stats.todayMinutes) || 0;
   const streakDays = Number(stats.streakDays) || 0;
   const currentEyeLimit = Number(settings.eyeRestMinutes) || 15;
@@ -1162,17 +1173,34 @@ export function renderParentView(stats = {}, wrongItems = [], settings = {}) {
     <div class="parent-dashboard">
       <div class="parent-header">
         <div>
-          <span class="parent-header__eyebrow">🛡️ 家長管理與學習報表</span>
+          <div class="parent-header__top-row">
+            <span class="parent-header__eyebrow">🛡️ 家長管理與學習報表</span>
+            <span class="parent-grade-pill">${escapeHtml(activeMeta.badge)} 目前檢視：${escapeHtml(activeMeta.label)}</span>
+          </div>
           <h1 class="parent-header__title">單字探險島・學習總覽</h1>
         </div>
-        <button type="button" class="btn btn-soft" data-action="go-home">
-          <span aria-hidden="true">⬅️</span>
-          <span>返回探險地圖</span>
-        </button>
+        <div class="parent-header__actions">
+          <div class="grade-picker grade-picker--inline">
+            <label for="parent-select-grade" class="sr-only">切換檢視年級</label>
+            <select
+              id="parent-select-grade"
+              class="grade-select grade-select--parent"
+              aria-label="切換檢視年級"
+              data-action="change-grade"
+            >
+              <option value="1" ${selectedGrade === "1" ? "selected" : ""}>🌱 國小一年級（入門）</option>
+              <option value="4" ${selectedGrade === "4" ? "selected" : ""}>🚀 國小四年級（康軒主題）</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-soft" data-action="go-home">
+            <span aria-hidden="true">⬅️</span>
+            <span>返回探險地圖</span>
+          </button>
+        </div>
       </div>
 
       <section class="parent-section" aria-label="學習統計數據">
-        <h2 class="parent-section__title">📊 學習進度總覽</h2>
+        <h2 class="parent-section__title">📊 學習進度總覽（${escapeHtml(activeMeta.shortLabel)}）</h2>
         <div class="parent-stats-grid">
           <div class="parent-stat-card">
             <span class="parent-stat-card__label">完成關卡</span>
@@ -1212,7 +1240,7 @@ export function renderParentView(stats = {}, wrongItems = [], settings = {}) {
       <section class="parent-section" aria-label="錯題本與間隔複習排行">
         <div class="parent-section__head">
           <div>
-            <h2 class="parent-section__title">📝 錯題本與 Leitner 複習清單</h2>
+            <h2 class="parent-section__title">📝 錯題本與 Leitner 複習清單（${escapeHtml(activeMeta.shortLabel)}）</h2>
             <p class="parent-section__desc">答錯的字句會自動降回 Box 1，並於下次開玩前安排 3–5 題暖身複習。</p>
           </div>
           <span class="parent-count-pill">共 ${list.length} 筆紀錄</span>
@@ -1224,19 +1252,23 @@ export function renderParentView(stats = {}, wrongItems = [], settings = {}) {
 
       <section class="parent-section parent-section--backup" aria-label="本機資料備份與還原">
         <h2 class="parent-section__title">💾 學習進度備份與管理（100% 離線本機儲存）</h2>
-        <p class="parent-section__desc">所有進度與錯題皆存於本機 iPad，可隨時匯出 JSON 備份檔，或匯入備份檔還原。</p>
+        <p class="parent-section__desc">所有年級的進度與錯題皆存於本機 iPad，可隨時匯出全部年級的 JSON 備份檔，或匯入備份檔還原（同時相容舊版 v1 與新版 v2）。</p>
         <div class="parent-backup-actions">
           <button id="btn-export-json" type="button" class="btn btn-primary" data-action="export-backup">
             <span aria-hidden="true">📥</span>
-            <span>匯出學習進度 (JSON)</span>
+            <span>匯出全部年級進度 (JSON)</span>
           </button>
           <button id="btn-import-json" type="button" class="btn btn-secondary" data-action="trigger-import">
             <span aria-hidden="true">📤</span>
             <span>匯入備份還原</span>
           </button>
+          <button id="btn-reset-grade" type="button" class="btn btn-soft" data-action="reset-grade-data">
+            <span aria-hidden="true">🧹</span>
+            <span>清除${escapeHtml(activeMeta.shortLabel)}進度</span>
+          </button>
           <button id="btn-reset-all" type="button" class="btn btn-danger-outline" data-action="reset-all-data">
             <span aria-hidden="true">🗑️</span>
-            <span>清除全部進度</span>
+            <span>清除全部年級進度</span>
           </button>
         </div>
       </section>
