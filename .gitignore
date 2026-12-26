@@ -1,0 +1,6 @@
+# 本機開發與啟動專用（含本機路徑，不推至公開 repo）
+啟動英文學習App.command
+spec.md
+scripts/
+.DS_Store
+*.bak

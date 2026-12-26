@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="單字探險島">
+  <meta name="theme-color" content="#3B82F6">
+  <meta name="description" content="專為台灣國小四年級打造的離線互動英文單字與句型探險島 PWA">
+  <title>單字探險島 — 四年級英文冒險</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header id="app-header">
+      <button id="btn-home" type="button" class="brand-btn" data-action="go-home" aria-label="回到單字探險島首頁">
+        <span class="brand-logo" aria-hidden="true">🏝️</span>
+        <span class="brand-title-wrap">
+          <span class="brand-title">單字探險島</span>
+          <span class="brand-sub">Word Island</span>
+        </span>
+      </button>
+
+      <div class="header-stats" aria-label="學習狀態列">
+        <div class="stat-pill stat-pill--stars" title="累積星星">
+          <span class="stat-pill__icon" aria-hidden="true">⭐</span>
+          <span id="stat-stars" class="stat-pill__value">0</span>
+        </div>
+        <div class="stat-pill stat-pill--streak" title="連續學習天數">
+          <span class="stat-pill__icon" aria-hidden="true">🔥</span>
+          <span id="stat-streak" class="stat-pill__value">0</span>
+          <span class="stat-pill__unit">天</span>
+        </div>
+        <div class="stat-pill stat-pill--timer" title="本次護眼計時">
+          <span class="stat-pill__icon" aria-hidden="true">⏱️</span>
+          <span id="stat-timer" class="stat-pill__value">00:00</span>
+        </div>
+        <div id="offline-badge" class="offline-badge" data-status="loading" title="離線快取狀態">離線準備中...</div>
+        <button id="btn-parent-zone" type="button" class="btn-parent-entry" data-action="open-parent-gate">
+          <span aria-hidden="true">🛡️</span>
+          <span>家長區</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <section id="view-map" class="app-view" aria-label="主題探險島地圖">
+        <div class="map-hero">
+          <div class="map-hero__copy">
+            <h1 class="map-hero__title">歡迎來到單字探險島！</h1>
+            <p class="map-hero__subtitle">選擇一座小島出發闖關，聽聲音、念英文、拼積木、開句型火車收集星星吧！</p>
+          </div>
+          <div class="map-hero__badge" aria-hidden="true">⛵✨</div>
+        </div>
+        <div id="resume-banner" class="banner-slot" hidden></div>
+        <div id="warmup-banner" class="banner-slot" hidden></div>
+        <div id="island-grid" class="island-grid"></div>
+      </section>
+
+      <section id="view-island" class="app-view" aria-label="主題島關卡列表" hidden>
+        <div id="island-detail-header"></div>
+        <div id="level-list"></div>
+      </section>
+
+      <section id="view-play" class="app-view app-view--play" aria-label="關卡遊玩區" hidden>
+        <div id="play-topbar"></div>
+        <div id="play-stage-body"></div>
+        <div id="play-feedback" class="play-feedback" aria-live="polite"></div>
+      </section>
+
+      <section id="view-parent" class="app-view" aria-label="家長管理與錯題本" hidden>
+        <div id="parent-content"></div>
+        <input id="input-import-json" type="file" accept=".json,application/json" hidden>
+      </section>
+    </main>
+
+    <div id="modal-reward" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="過關獎勵" hidden>
+      <div id="modal-reward-body" class="modal-card modal-card--reward"></div>
+    </div>
+
+    <div id="modal-eye-rest" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="護眼休息提醒" hidden>
+      <div id="modal-eye-rest-body" class="modal-card modal-card--eye-rest"></div>
+    </div>
+
+    <div id="modal-parent-gate" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="parent-gate-heading" hidden>
+      <div class="modal-card modal-card--gate">
+        <div class="gate-header">
+          <span class="gate-icon" aria-hidden="true">🔐</span>
+          <h2 id="parent-gate-heading" class="gate-title">家長專屬通道</h2>
+          <p class="gate-desc">請家長回答下方算術題以進入學習統計、錯題本與備份管理。</p>
+        </div>
+        <form id="parent-gate-form" class="gate-form">
+          <p id="parent-gate-question" class="gate-question"></p>
+          <div class="gate-input-wrap">
+            <label for="parent-gate-input" class="sr-only">輸入答案</label>
+            <input
+              id="parent-gate-input"
+              class="gate-input"
+              type="number"
+              inputmode="numeric"
+              autocomplete="off"
+              placeholder="輸入答案"
+              required
+            >
+          </div>
+          <p id="parent-gate-error" class="gate-error" role="alert" hidden></p>
+          <div class="gate-actions">
+            <button type="button" class="btn btn-soft" data-action="close-parent-gate">取消返回</button>
+            <button type="submit" class="btn btn-primary">確認進入</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="modal-confirm" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title" hidden>
+      <div class="modal-card modal-card--confirm">
+        <div class="confirm-icon" aria-hidden="true">⚠️</div>
+        <h3 id="modal-confirm-title" class="confirm-title"></h3>
+        <p id="modal-confirm-message" class="confirm-message"></p>
+        <div class="confirm-actions">
+          <button id="btn-confirm-cancel" type="button" class="btn btn-soft" data-action="confirm-cancel">先不要</button>
+          <button id="btn-confirm-ok" type="button" class="btn btn-danger" data-action="confirm-ok">確定執行</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "單字探險島 — 四年級英文冒險",
+  "short_name": "單字探險島",
+  "description": "專為台灣國小四年級學童設計的 100% 離線英文單字與句型冒險 PWA，支援雙速發音、本機跟讀錄音與 Leitner 間隔複習。",
+  "lang": "zh-TW",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFFDF7",
+  "theme_color": "#3B82F6",
+  "categories": ["education", "kids"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
